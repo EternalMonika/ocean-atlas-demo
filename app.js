@@ -26,6 +26,7 @@ $('#help').onclick=()=>popup('反馈与帮助','点击示例可填入问题。En
 $('#menu').onclick=()=>document.body.classList.add('open')
 document.addEventListener('click',e=>{
  if(!e.target.closest('#cite'))toggle(false)
+ if(!e.target.closest('#model, #thinking'))closeThinking()
  if(!e.target.closest('#menu'))document.body.classList.remove('open')
 })
 function toggle(open){
@@ -33,6 +34,64 @@ function toggle(open){
 }
 $('#cite').onclick=()=>toggle($('#options').hidden)
 $('#options').onclick=e=>{if(e.target.matches('button'))$('#cite span').textContent=e.target.textContent}
+const model=$('#model'),thinking=$('#thinking'),levels=[...thinking.querySelectorAll('button')]
+const modelName=$('#model-name').textContent
+let selectedLevel=levels[0]
+function selectLevel(option){
+ selectedLevel=option
+ for(const item of levels)item.setAttribute('aria-checked',String(item===option))
+ $('#level').textContent=option.value
+ model.dataset.level=levels.indexOf(option)+1
+ model.setAttribute('aria-label',modelName+'，思考强度，'+option.value)
+}
+try{selectedLevel=levels.find(item=>item.value===localStorage.oceanThinkingLevel)||selectedLevel}catch{}
+selectLevel(selectedLevel)
+function closeThinking(){
+ if(thinking.hidden)return
+ thinking.hidden=true
+ model.setAttribute('aria-expanded','false')
+}
+function placeThinking(){
+ if(thinking.hidden)return
+ const bar=$('.bar').getBoundingClientRect()
+ const above=bar.top-8,below=window.innerHeight-bar.bottom-8
+ const down=above<thinking.scrollHeight+2 && below>above
+ thinking.classList.toggle('below',down)
+ thinking.style.maxHeight=Math.max(0,down?below:above)+'px'
+}
+function openThinking(){
+ toggle(false)
+ thinking.hidden=false
+ model.setAttribute('aria-expanded','true')
+ placeThinking()
+ selectedLevel.focus({preventScroll:true})
+}
+model.onclick=()=>thinking.hidden?openThinking():closeThinking()
+model.onkeydown=e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openThinking()}
+}
+for(const item of levels)item.onclick=()=>{
+ selectLevel(item)
+ try{localStorage.oceanThinkingLevel=item.value}catch{}
+ closeThinking()
+ model.focus({preventScroll:true})
+}
+thinking.onkeydown=e=>{
+ if(e.key==='Escape'){
+  closeThinking()
+  model.focus({preventScroll:true})
+  return
+ }
+ const i=levels.indexOf(e.target)
+ const next={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:levels.length-1}[e.key]
+ if(next===undefined)return
+ e.preventDefault()
+ levels[(next+levels.length)%levels.length].focus()
+}
+document.addEventListener('focusin',e=>{
+ if(!e.target.closest('#model, #thinking'))closeThinking()
+})
+window.addEventListener('resize',placeThinking)
 input.oninput=()=>$('#send').disabled=!input.value.trim()
 input.onkeydown=e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(input.value.trim())$('form').requestSubmit()}
@@ -48,6 +107,7 @@ function historyList(){
  all.insertAdjacentHTML('beforeend',' <svg style="width:13px;height:13px;vertical-align:middle" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M14 10l7-7m-6 0h6v6"/></svg>')
 }
 function switchPage(id){
+ closeThinking()
  const exploring=id!=='home'
  $('#atlas').hidden=!exploring
  $('main').classList.toggle('exploring',exploring)
@@ -64,7 +124,8 @@ function show(r){
  input.value='';input.oninput()
  const thread=$('#thread');thread.replaceChildren()
  for(const item of r||[]){
- for(const text of [item.q,'前端演示 · '+item.mode+'\n已记录问题。当前未连接 AI 服务或知识库。']){
+ const label=item.level?item.model+' · '+item.level:'前端演示'
+ for(const text of [item.q,label+' · '+item.mode+'\n已记录问题。当前未连接 AI 服务或知识库。']){
  const p=document.createElement('p');p.textContent=text;thread.append(p)
  }}
  historyList();window.scrollTo(0,r?document.body.scrollHeight:0)
@@ -79,7 +140,7 @@ $('form').onsubmit=e=>{
  e.preventDefault()
  if(!input.value.trim())return
  current=current||[]
- current.push({q:input.value.trim(),mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
+ current.push({q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
  records=[current,...records.filter(r=>r!==current)]
  try{localStorage.oceanDemoChats=JSON.stringify(records)}catch{}
  show(current);input.focus()

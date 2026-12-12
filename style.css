@@ -45,6 +45,55 @@ textarea::placeholder{color:#aeb8c4}
 #send svg{stroke-width:2.4}
 #options{position:absolute;bottom:48px;background:white;border:1px solid #dde6ee;border-radius:12px;box-shadow:0 6px 20px #1232;font-size:14px;padding:6px}
 #options button{padding:8px 16px}
+#model{
+ margin-left:auto;margin-right:12px;height:36px;padding:0 11px;gap:7px;
+ font-size:14px;font-weight:500;color:#203c65;white-space:nowrap;border-radius:18px
+}
+#model:hover,#model[aria-expanded=true]{background:#f0f6fd;color:#086eb9}
+#model .chevron{width:14px;color:#7087a3;stroke-width:2.2}
+#model[aria-expanded=true] .chevron{transform:rotate(180deg)}
+#level{color:#406585;font-size:13px}
+.intensity{margin-left:4px;width:14px;height:14px;stroke-width:2.6;color:#107fe2}
+#model[data-level="1"] .intensity path:nth-child(2),
+#model:not([data-level="3"]) .intensity path:last-child{stroke:#c3d3e2}
+#thinking{
+ position:absolute;right:60px;bottom:100%;z-index:1;width:min(320px,100%);padding:7px;
+ background:white;border:1px solid #dce6f1;border-radius:16px;color:#16385c;
+ box-shadow:0 12px 36px #123d681a,0 2px 8px #123d680a;overflow-y:auto;overscroll-behavior:contain
+}
+#thinking.below{bottom:auto;top:100%}
+#thinking-title{font-size:13px;font-weight:500;color:#637b95;padding:6px 12px 8px}
+#thinking button{width:100%;padding:10px 12px;gap:12px;font-size:15px;border-radius:10px}
+#thinking button+button{margin-top:3px}
+#thinking button svg{width:20px;height:20px;stroke-width:1.8}
+#thinking small{display:block;font-size:12px;color:#5b728a;margin-top:2px}
+#thinking button:hover{background:#f3f7fc}
+#thinking button:focus-visible,#model:focus-visible{outline:2px solid #308ddd;outline-offset:-2px}
+#thinking [aria-checked=true]{color:#0075d8;background:#eaf4ff}
+#thinking [aria-checked=true]::after{
+ content:"";flex:none;width:5px;height:10px;margin:-3px 4px 0 auto;
+ border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)
+}
+@media(max-width:460px){
+ .bar{padding-inline:0}
+ #model{font-size:13px;gap:5px;padding:0 6px;margin-right:6px}
+ #cite{padding:0 9px;gap:5px}
+ #thinking{right:0}
+}
+@media(max-width:385px){
+ .intensity{display:none}
+ #level{font-size:12px}
+ #thinking button{gap:8px;padding-inline:8px}
+}
+@media(max-width:350px){
+ #cite svg:first-child{display:none}
+ #model{padding:0 3px}
+ #thinking button{padding-inline:6px}
+}
+@media(max-width:319px){
+ #level{display:none}
+ .intensity{display:block}
+}
 .examples{max-width:1072px;margin:36px auto;padding:0 24px}
 .heading{display:flex;align-items:center;justify-content:center;height:32px;gap:12px;margin-bottom:10px}
 #shuffle{color:#0083ce;padding:4px}
