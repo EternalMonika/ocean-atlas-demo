@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="atlas.css">
+<body>
+<div class="demo-tag">非官方演示 · 未接入 AI</div>
+<aside>
+<img class="logo" src="assets/navbar_logo.png" alt="文基智能">
+<button id="fresh"><span>＋</span>开启新话题</button>
+<button class="destination" id="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 17a10 10 0 1 1 4 4L2 22z"/></svg>聊天</button>
+<button class="destination" id="crustacean"><svg viewBox="0 0 24 24"><path d="M7 10C2 10 1 6 3 3l2 3 3-2c1 2 0 4-1 6l1 2m9-2c5 0 6-4 4-7l-2 3-3-2c-1 2 0 4 1 6l-1 2M5 14q0-4 7-4t7 4q0 5-7 5t-7-5ZM2 12l3 1m-4 4 4-2m-2 6 4-3m15-6-3 1m4 4-4-2m2 6-4-3"/><path d="M10 13v.5m4-.5v.5"/></svg>甲壳类</button>
+<button class="destination" id="cephalopod"><svg viewBox="0 0 24 24"><g transform="rotate(28 12 12)"><path d="M8 13C7 8 10 2 12 1c2 1 5 7 4 12q-4 2-8 0ZM10 4Q2 8 6 10l2 1m6-7q8 4 4 6l-2 1M9 14q0 5-4 5m6-5q0 7-3 8m5-8q-1 7 2 8m0-8q0 5 4 5"/></g></svg>头足类</button>
+<strong>历史对话</strong><nav id="recent"></nav>
+<footer>
+<button id="plan"><svg viewBox="0 0 24 24"><path d="m2 5 6 4 4-6 4 6 6-4-3 12H5zM6 21h12"/></svg>会员计划</button>
+<button id="help"><svg viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v12q0 2-2 2H7l-5 4V5q0-2 2-2M12 7v5m0 3v.2"/></svg>反馈与帮助</button>
+<button id="user"><b>访</b>访客体验</button>
+</footer></aside>
+<main>
+<header><button id="menu" aria-label="打开菜单">☰</button><img src="assets/navbar_logo.png" alt="文基智能"></header>
+<section id="atlas" aria-labelledby="species" hidden>
+ <div class="atlas-layout">
+  <div class="atlas-header">
+   <div>
+    <div id="category"></div>
+    <div class="species-line"><h2 id="species"></h2><em id="latin" lang="la"></em></div>
+   </div>
+   <button id="labels" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle r="3" cx="12" cy="12"/><path class="cross" d="M3 3l18 18"/></svg><span>隐藏标注</span></button>
+  </div>
+  <div class="workspace">
+   <figure>
+    <div id="drawing"></div>
+    <figcaption><svg viewBox="0 0 24 24"><path d="M4 3l16 8-7 2-2 7zM13 13l7 7"/></svg><span>悬停或点击部位，查看代表性成分</span></figcaption>
+   </figure>
+   <div class="readout">
+    <section class="bubble" aria-label="猜你想问">
+     <h3><svg viewBox="0 0 24 24"><path d="M10 3C11.7 10 12 10 19 12Q12 13 10 21Q8 13 1 12Q8 11 10 3ZM19 1l1.1 3.1L23 5l-2.9 1L19 9l-1-3-3-1 3-1Z"/></svg>猜你想问</h3>
+     <div id="suggestions"></div>
+    </section>
+    <section class="part-info" aria-live="polite">
+     <div class="part-title"><span class="marker"></span><h3 id="part-name"></h3><span id="english" lang="en"></span></div>
+     <p id="description"></p>
+     <div class="compounds"><div><svg viewBox="0 0 24 24"><circle cx="6" cy="14" r="3.5"/><circle cx="14" cy="5" r="3"/><circle cx="19" cy="17" r="2.5"/><path d="M8 11l4-4m-2.5 8 7 1.5M16 8l2 6"/></svg>代表性成分</div><p id="chemicals"></p></div>
+    </section>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="hero">
+<video src="assets/hero-loop.mp4" poster="assets/hero-poster.webp" muted autoplay loop playsinline></video>
+<div class="copy"><div class="tag">立足海洋科研 · 连接专业知识</div>
+<h1>让海洋科研积累，<br>成为触手可及的知识。</h1>
+<div class="intro">围绕水产资源、食品加工与品质研究，探索专业问题。</div>
+<div class="en">OCEAN<br>KNOWLEDGE<br>FOR A SUSTAINABLE TOMORROW</div></div></section>
+<section id="thread" aria-live="polite"></section>
+<form>
+<textarea aria-label="输入问题" placeholder="输入你想问的问题..."></textarea>
+<div class="bar">
+<button type="button" id="cite" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 3v18m4-16v16m5-16v16m4-15 5 15"/></svg><span>引用</span><svg viewBox="0 0 24 24"><path d="m5 9 7 6 7-6"/></svg></button>
+<div id="options" hidden><button type="button">知识库</button><button type="button">不引用</button></div>
+<button id="send" aria-label="发送" disabled><svg viewBox="0 0 24 24"><path d="M12 21V3m-9 9 9-9 9 9"/></svg></button>
+</div></form>
+<section class="examples"><div class="heading">问题示例<button id="shuffle" aria-label="换一批"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-15-7L3 8m0-5v5h5M3 12a9 9 0 0 0 15 7l3-3m0 5v-5h-5"/></svg></button></div><div id="cards"></div></section>
+</main>
+<dialog><button id="close" aria-label="关闭">×</button><h2></h2><div id="details"></div></dialog>
+<script src="app.js"></script><script src="specimens.js"></script><script src="atlas.js"></script></body></html>

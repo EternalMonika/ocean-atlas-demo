@@ -1,0 +1,168 @@
+/* Atlas shares the chat shell, sidebar and typefaces. */
+main.exploring{padding:0}
+main.exploring>:is(.hero,form,#thread,.examples){display:none}
+#atlas{
+ --accent:#087fe0;
+ background:radial-gradient(ellipse at 32% 52%,#dff4ffad,transparent 52%),
+  radial-gradient(ellipse at 96% 4%,#e6f6ff,transparent 37%),
+  linear-gradient(160deg,#f9fcff,#f0f7fb 74%,#f5faff);
+ color:#122f53;min-height:100dvh
+}
+.atlas-layout{
+ max-width:1540px;min-height:100dvh;margin:auto;
+ padding:clamp(32px,6vh,74px) clamp(28px,4.2vw,90px) 32px;
+ display:flex;flex-direction:column
+}
+.atlas-header,.species-line,#category,#labels,.part-title,.compounds>div,.bubble h3,figcaption{
+ display:flex;align-items:center
+}
+.atlas-header{justify-content:space-between;gap:12px}
+#category{gap:10px;font-size:14px;letter-spacing:3px;color:#237197;font-weight:500}
+#category:before{content:"";width:30px;height:3px;background:#2bbcc8;border-radius:2px}
+.species-line{gap:18px;margin-top:9px;align-items:baseline}
+#species{font-size:clamp(28px,2.4vw,40px);line-height:1.35;margin:0;letter-spacing:.04em}
+#latin{font:italic clamp(17px,1.45vw,23px) Georgia,serif;color:#5a7b96}
+#labels{
+ border:1px solid #d2e4f0;border-radius:22px;font-size:14px;padding:8px 16px;
+ background:#ffffffa8;color:#34638a
+}
+#labels:hover{background:white;color:var(--accent)}
+#labels[aria-pressed=true] .cross{display:none}
+.workspace{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(334px,27vw,416px);
+ gap:clamp(20px,3.5vw,64px);align-items:center;flex:1;
+ padding:clamp(20px,3vh,40px) 0
+}
+figure{margin:0;min-width:0}
+#drawing{position:relative;width:100%;max-width:calc((100dvh - 240px)*1.226);min-width:min(100%,530px);margin:0 auto}
+#drawing:before{
+ position:absolute;content:"";inset:0;pointer-events:none;
+ background:radial-gradient(#7ca9cc42 .9px,transparent 1px) center/17px 17px;
+ mask-image:radial-gradient(ellipse,#000 40%,transparent 72%)
+}
+.plate{width:100%;height:auto;display:block;position:relative;overflow:visible;user-select:none}
+.scale{stroke:#b4d7ea;stroke-width:1.1;pointer-events:none}
+.scale path{stroke-width:2;stroke:#88bada}
+.animal{filter:drop-shadow(0 11px 11px #3379ad1f)}
+.plate [data-part]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tissue{fill:url(#porcelain);stroke:#335578;stroke-width:2.75}
+.soft{fill:url(#shell)}
+.organ{fill:url(#organ);stroke:#327889;stroke-width:2.3}
+.roe{fill:#f7c8ab;stroke:#b2795c;stroke-width:2.3}
+.ink{fill:#577496;stroke:#243e62;stroke-width:2.5}
+.detail,.stipples,.cup,.speck,.white,.pupil{pointer-events:none}
+.detail{stroke:#507b99;stroke-width:1.5}
+.rim{stroke-width:2.8}
+.stipples{fill:url(#freckles);stroke:none}
+.fine{stroke-width:1;opacity:.65}
+.hair{stroke:#326283;stroke-width:1.6;opacity:.78}
+.glint{stroke:white;stroke-width:2.2;opacity:.9}
+.eye{fill:url(#iris);stroke:#254869;stroke-width:2.2}
+.white{fill:white;stroke:none}
+.pupil{fill:#14354e;stroke:none}
+.cup{fill:#fafdff;stroke:#537da0;stroke-width:1}
+.speck{fill:#8d624e;opacity:.52;stroke:none}
+.suckers{stroke:#4e7493;stroke-width:4;stroke-dasharray:.5 7}
+.chosen .tissue{fill:url(#blue);stroke:#0877c9}
+.chosen .detail:not(.glint){stroke:#1978b9}
+.animal g:focus-visible{filter:drop-shadow(0 0 6px #138af0)}
+.callout{stroke:#6e96b2}
+.callout .leader{stroke-width:1.65;pointer-events:none}
+.callout .halo{stroke-width:1;fill:#ffffff90;stroke:#87abc4}
+.callout .spot{fill:#426c8a;stroke:#fff;stroke-width:2}
+.callout rect{fill:#fff;stroke:#cfdfed;stroke-width:1;filter:drop-shadow(0 3px 5px #204d7212)}
+.callout text{font:500 18px "Microsoft YaHei",sans-serif;fill:#1e4566;stroke:none}
+.callout.chosen .leader{stroke:var(--accent);stroke-width:2}
+.callout.chosen .halo{fill:#d4f5ffad;stroke:var(--accent)}
+.callout.chosen rect,.callout.chosen .spot{fill:var(--accent)}
+.callout.chosen rect{stroke:var(--accent)}
+.callout.chosen text{fill:white}
+.unlabelled .annotations{display:none}
+figcaption{justify-content:center;gap:7px;color:#557794;font-size:14px;margin-top:15px}
+figcaption svg{color:#3c87bc}
+.readout{display:flex;flex-direction:column;gap:34px}
+.bubble{
+ position:relative;border:1px solid #ddebfa;background:white;padding:21px 23px 13px;
+ border-radius:20px;box-shadow:0 12px 40px #174e8710,0 2px 6px #12416905
+}
+.bubble:after{
+ content:"";position:absolute;width:20px;height:20px;bottom:-11px;left:24px;
+ border-right:1px solid #ddebfa;border-bottom:1px solid #ddebfa;
+ border-radius:0 0 4px 0;background:white;transform:rotate(45deg)
+}
+.bubble h3{margin:0 0 10px;gap:9px;font-size:18px;color:#112e53}
+.bubble h3 svg{color:var(--accent);fill:currentColor;width:21px;height:21px;stroke-width:1}
+#suggestions button{font-size:15px;line-height:1.55;justify-content:space-between;padding:13px 0;width:100%;color:#274976}
+#suggestions button+button{border-top:1px solid #edf3f8}
+#suggestions button svg{color:#6a9ac3;transition:transform .15s}
+#suggestions button:is(:hover,:focus-visible),#suggestions button:hover svg{color:var(--accent)}
+#suggestions button:hover svg{transform:translate(2px,-2px)}
+.part-info{padding:0 10px 0 23px}
+.part-title{gap:10px}
+.marker{width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 5px #cee8fd;flex:none;margin:0 3px 0 5px}
+#part-name{font-size:24px;line-height:1.45;margin:0}
+#english{color:#5c7d9a;font-size:15px}
+#description{font-size:15px;line-height:1.8;color:#4a6680;margin:11px 0 18px;min-height:5.4em}
+.compounds{border-top:1px solid #d4e4ee;padding-top:16px}
+.compounds>div{font-size:14px;font-weight:500;gap:7px;color:#146f9d}
+.compounds svg{width:18px;height:18px}
+#chemicals{font-size:17px;margin:8px 0 0}
+@media(max-width:1200px){
+ .atlas-layout{padding-inline:26px}.workspace{gap:14px;grid-template-columns:minmax(0,1fr) 317px}
+ #suggestions button,#description{font-size:14px}
+ .bubble{padding:17px 17px 9px}.part-info{padding-left:12px}
+}
+@media(max-width:1200px){
+ .callout text{font-size:23px}
+ .callout rect{transform-box:fill-box;transform-origin:center;transform:scale(1.2,1.32)}
+}
+@media(max-width:1020px) and (min-width:851px), (max-width:750px){
+ .workspace{display:flex;flex-direction:column;justify-content:center;gap:24px}
+ figure{width:100%;max-width:570px}
+ .readout{width:100%;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .bubble:after{left:auto;right:-11px;bottom:50%;transform:rotate(-45deg)}
+ .part-info{padding:0}
+ .part-title{gap:7px}
+ #part-name{font-size:20px}
+ #english{font-size:14px}
+ .atlas-layout{padding-block:18px}
+ .workspace{gap:16px;padding:10px 0}
+ #drawing{max-width:clamp(375px,calc((100dvh - 380px)*1.226),560px);min-width:0}
+ figcaption{margin-top:6px}
+ #description{min-height:0;margin:8px 0}
+ .compounds{padding-top:10px}
+ #chemicals{margin-top:4px;font-size:15px}
+ #suggestions button{padding:10px 0}
+}
+@media(min-width:1021px) and (max-height:730px){
+ .atlas-layout{padding-block:22px}
+ .workspace{padding:12px 0}
+ .readout{gap:26px}
+ #description{min-height:0;margin:7px 0 13px}
+ #suggestions button{padding:10px 0}
+ .compounds{padding-top:10px}
+}
+@media(max-width:850px){
+ #atlas,.atlas-layout{min-height:calc(100dvh - 52px)}
+ .atlas-layout{padding-top:24px}
+}
+@media(max-width:620px){
+ .atlas-layout{padding:19px 16px}
+ #category{font-size:12px;letter-spacing:2px}
+ .species-line{flex-direction:column;gap:1px;margin-top:5px}
+ #species{font-size:23px}
+ #latin{font-size:16px}
+ #labels{font-size:13px;padding:7px 10px}
+ .workspace{justify-content:start;padding:10px 0}
+ figcaption{font-size:12px;margin-top:8px}
+ .readout{display:flex;gap:23px;align-items:stretch}
+ .bubble{padding:13px 16px 6px;border-radius:16px}
+ .bubble h3{font-size:16px;margin-bottom:2px}
+ .bubble:after{right:auto;left:15px;bottom:-11px;transform:rotate(45deg)}
+ #suggestions button{padding:9px 0}
+ .part-info{padding:0 6px}
+ #description{min-height:0;margin:7px 0 9px;line-height:1.6}
+ .compounds{padding-top:9px}
+ #chemicals{margin-top:3px;font-size:15px}
+}
+

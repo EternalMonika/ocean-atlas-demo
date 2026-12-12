@@ -1,0 +1,88 @@
+const $=s=>document.querySelector(s),input=$('textarea'),dialog=$('dialog')
+const sets=[
+[['prawn','搜索亚麻籽油和磷虾油相关的研究'],['squid','秘鲁鱿鱼内源性甲醛生成'],['prawn','厄瓜多尔冷冻南美白虾检验检疫要求']],
+[['crab','如何评价中华绒螯蟹的食用品质？'],['shrimp','虾类的鲜度指标有哪些？'],['squid','冷冻贮藏如何影响鱿鱼的质构？']]]
+let group=0,records=[],current=null
+try{records=JSON.parse(localStorage.oceanDemoChats||'[]')}catch{}
+function button(parent,label,action){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=action;parent.append(b);return b
+}
+function cards(){
+ $('#cards').replaceChildren()
+ for(const [img,title] of sets[group]){
+ const b=button($('#cards'),'',()=>{input.value=title;input.oninput();input.focus()})
+ b.className='card'
+ b.innerHTML='<img alt="" src="assets/'+img+'.webp"><span>知识库</span><b>'+title+'<i><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></i></b>'
+ }}
+$('#shuffle').onclick=()=>{group=1-group;cards()}
+function popup(title,message){
+ $('dialog h2').textContent=title;$('#details').textContent=message;dialog.showModal()
+}
+$('#close').onclick=()=>dialog.close()
+$('#user').onclick=()=>popup('访客体验','此页面仅用于展示交互设计，与原站无隶属关系。聊天内容只保存在当前浏览器。')
+$('#plan').onclick=()=>popup('会员计划','前端演示版不提供订阅或支付。')
+$('#help').onclick=()=>popup('反馈与帮助','点击示例可填入问题。Enter 发送，Shift + Enter 换行。对话仅保存在当前浏览器中。')
+$('#menu').onclick=()=>document.body.classList.add('open')
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#cite'))toggle(false)
+ if(!e.target.closest('#menu'))document.body.classList.remove('open')
+})
+function toggle(open){
+ $('#options').hidden=!open;$('#cite').setAttribute('aria-expanded',String(open))
+}
+$('#cite').onclick=()=>toggle($('#options').hidden)
+$('#options').onclick=e=>{if(e.target.matches('button'))$('#cite span').textContent=e.target.textContent}
+input.oninput=()=>$('#send').disabled=!input.value.trim()
+input.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(input.value.trim())$('form').requestSubmit()}
+}
+function historyList(){
+ const list=$('#recent');list.replaceChildren()
+ const add=(parent,r)=>button(parent,r[0].q,()=>show(r))
+ records.slice(0,4).forEach(r=>add(list,r))
+ const all=button(list,'查看全部',()=>{
+ popup('历史对话',records.length?'':'暂无历史对话')
+ records.forEach(r=>add($('#details'),r))
+ })
+ all.insertAdjacentHTML('beforeend',' <svg style="width:13px;height:13px;vertical-align:middle" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M14 10l7-7m-6 0h6v6"/></svg>')
+}
+function switchPage(id){
+ const exploring=id!=='home'
+ $('#atlas').hidden=!exploring
+ $('main').classList.toggle('exploring',exploring)
+ document.querySelectorAll('.destination').forEach(el=>{
+  if(el.id===id)el.setAttribute('aria-current','page')
+  else el.removeAttribute('aria-current')
+ })
+ if(exploring)$('video').pause()
+ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('video').play().catch(()=>{})
+}
+function show(r){
+ switchPage('home')
+ current=r;dialog.close();$('main').classList.toggle('active',!!r)
+ input.value='';input.oninput()
+ const thread=$('#thread');thread.replaceChildren()
+ for(const item of r||[]){
+ for(const text of [item.q,'前端演示 · '+item.mode+'\n已记录问题。当前未连接 AI 服务或知识库。']){
+ const p=document.createElement('p');p.textContent=text;thread.append(p)
+ }}
+ historyList();window.scrollTo(0,r?document.body.scrollHeight:0)
+}
+$('#fresh').onclick=()=>show(null)
+$('#home').onclick=()=>{
+ if($('#atlas').hidden)return show(null)
+ switchPage('home')
+ window.scrollTo(0,current?document.body.scrollHeight:0)
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(!input.value.trim())return
+ current=current||[]
+ current.push({q:input.value.trim(),mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
+ records=[current,...records.filter(r=>r!==current)]
+ try{localStorage.oceanDemoChats=JSON.stringify(records)}catch{}
+ show(current);input.focus()
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('video').pause()
+cards();historyList()
