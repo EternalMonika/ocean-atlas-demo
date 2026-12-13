@@ -1,0 +1,98 @@
+
+/* Industrial tools build on the shared lab panels. */
+aside{overflow-y:auto;overscroll-behavior:contain}
+@media(min-height:821px){
+ .group .destination{height:34px}
+ .group summary{padding:7px 10px 4px}
+}
+.visual-top,.split-tools,.split-tools label,.cost-line,.cost-body,.steps{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.visual-top,.split-tools,#visual-notes{color:#496b88;font-size:13px}
+.visual-top{margin-top:15px}
+.visual-top .pill{padding:5px 12px;font-size:13px}
+#mini.cutaway{position:relative;isolation:isolate;cursor:ew-resize;overflow:hidden;touch-action:pan-y;max-width:355px;margin:9px auto 0;user-select:none;background:radial-gradient(#cae5f4 1px,transparent 1px) center/17px 17px,#f5fbff;border:1px solid #dcebf8;border-radius:14px}
+#mini.cutaway *{pointer-events:none}
+.slice-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.slice-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split));background:#fff8ee80}
+#mini.cutaway>i{position:absolute;left:var(--split);top:0;bottom:0;background:#057fde;width:2px}
+#mini.cutaway>i:after{content:'↔';position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);background:white;color:#0372c0;box-shadow:0 1px 9px #24517535;border:1px solid #b6d9f3;font:16px/26px Arial;border-radius:50%;text-align:center;width:26px}
+.split-tools{margin-top:10px}
+.split-tools label{flex:1;min-width:0;white-space:nowrap}
+#split{min-width:32px;flex:1;width:100%;margin:0;padding:0;accent-color:#1784d6;cursor:pointer}
+#visual-notes{font-size:12px;line-height:1.65;margin:7px 0 15px}
+#lab-tools,#reuse-actions{margin-top:16px}
+#reuse-tabs{margin-block:16px}
+#reuse-tabs .pill[aria-pressed=true],#quality-steps button[aria-pressed=true]{background:#087fd9;color:white;border-color:#087fd9}
+#reuse-tabs .pill{font-weight:500}
+#quality-steps button:disabled{cursor:default;color:#7791a9;background:#f6faff}
+#studio:has(#reuse-tabs){padding-block:clamp(20px,4vh,45px)}
+#studio:has(.cutaway){padding-block:clamp(20px,4vh,45px)}
+#studio:has(.cutaway) .lab{margin-top:15px}
+#studio:has(.cutaway) .caution{margin-bottom:10px}
+#equipment{gap:6px}
+#equipment .pill{padding:5px 10px;font-size:13px}
+#reset-cost{margin-top:16px;font-size:14px}
+#profit .stat-strip{gap:7px;flex-wrap:wrap}
+#profit .stat-strip b{font-size:clamp(16px,1.45vw,23px);overflow-wrap:anywhere}
+#profit .stat-strip .below-zero{color:#bc5c21}
+.cost-body{justify-content:center;gap:8%;margin:21px auto}
+.cost-pie{border-radius:50%;height:auto;width:34%;max-width:151px;aspect-ratio:1;display:grid;place-items:center}
+.cost-pie b{border-radius:50%;width:72%;aspect-ratio:1;background:white;display:grid;place-items:center;font-size:14px;color:#426385;font-weight:500}
+.cost-line{font-size:14px;padding:5px 0;min-width:175px}
+.cost-line:before{content:"";border-radius:50%;width:10px;height:10px;background:var(--dot)}
+.cost-line b{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#cost-table th,#cost-table td{padding:10px 8px;font-size:13px}
+#cost-table .active-cost td{background:#e9f5ff}
+.sensitivity{align-items:stretch;gap:6px}
+.sensitivity span{padding:9px;flex:1;background:#f2f8fe;border-radius:10px;color:var(--sub);font-size:13px;text-align:center;overflow-wrap:anywhere}
+.sensitivity b{display:block;color:var(--ink);font-size:14px;margin-top:3px}
+.case-group{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.case-group .pill{min-height:48px;justify-content:center;white-space:normal;border-radius:12px;padding:10px}
+.case-group .pill[aria-pressed=true],#equipment .pill[aria-pressed=true]{color:#046ab2;border-color:#56afee;box-shadow:inset 0 0 0 1px #a1d6fc}
+.sample-art{max-width:355px;margin:20px auto 0;background:radial-gradient(#d8eef7 1px, transparent 1px) center/14px 14px;pointer-events:none}
+#case-notes .insight{margin-bottom:0}
+.advance{margin-top:24px}
+#case-page{scroll-margin-top:15px}
+.check-line{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid #e2eff8;color:#163e61;overflow-wrap:anywhere}
+.check-line i{font:500 13px/25px Outfit,sans-serif;border-radius:9px;flex:none;text-align:center;background:#eaf5ff;color:#0b77c5;width:25px}
+#studio .check-line p{margin:4px 0 0;line-height:1.7;color:#526f89;font-size:14px}
+#law-links a,#proposal a,.ingredient-list a{display:block;margin-top:9px;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.ingredient-list{max-height:470px;overflow:auto;padding-right:9px;margin-bottom:17px;scrollbar-width:thin}
+.ingredient-list>div{border-bottom:1px solid #e2edf7;padding:11px 0;overflow-wrap:anywhere}
+.ingredient-list .grade{margin-left:9px;font-size:12px;padding:3px 9px}
+#studio .ingredient-list p{font-size:14px;line-height:1.6;margin:5px 0}
+.ingredient-list a{margin:0;font-size:13px}
+#proposal .tools{margin-top:9px}
+#proposal .insight{white-space:pre-line}
+#proposal .more{font-size:14px;padding-top:8px}
+#case-page details .more{font-size:14px}
+#quality-steps{gap:8px}
+#studio .money-layout .lab-form{min-width:0}
+@media(min-width:1021px){
+ #studio:has(.cutaway) .lab{grid-template-columns:minmax(310px,.82fr) minmax(360px,1.18fr);gap:18px}
+ #studio:has(.cutaway) #adjust{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+ #studio:has(.cutaway) #adjust label{font-size:13px}
+ #studio:has(.cutaway) #adjust output{font-size:12px}
+}
+@media(max-width:1030px){
+ .case-group{gap:6px}
+ .case-group .pill{font-size:13px;padding:8px 5px}
+ .sample-art{max-width:235px;margin-top:6px}
+}
+@media(max-width:620px){
+ #quality-steps{flex-wrap:nowrap;gap:5px}
+ #studio #quality-steps button{padding:7px 6px;font-size:12px;flex:1;justify-content:center}
+ #studio .case-group .pill{font-size:13px;padding:7px 3px}
+ #cost-table td,#cost-table th{font-size:12px}
+ .cost-pie b{font-size:11px}
+ .cost-line{min-width:135px;font-size:13px}
+ .cost-body{gap:6%}
+ .sensitivity span,.sensitivity b{font-size:12px}
+ #mini.cutaway{max-width:270px}
+ #studio .split-tools .more{font-size:13px}
+ #studio #adjust label{font-size:12px}
+ .ingredient-list{max-height:none}
+ .sample-art{max-width:185px}
+ .check-line{font-size:14px;gap:8px}
+ #law-links a,.ingredient-list a{font-size:13px}
+ .split-tools,.split-tools label{gap:6px}
+}

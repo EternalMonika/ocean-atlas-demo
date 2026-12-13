@@ -78,6 +78,10 @@ const Lab=(()=>{
   if(v.kind==='数据')return analysisPage(v.state)
   if(v.kind==='文献')return evidence(v.refs[0])
   if(v.kind==='对比')return comparisonPage(p,v.refs)
+  if(v.kind==='排查')return qualityPage(v.state)
+  if(v.kind==='配方')return formulaPage(v.state)
+  if(v.kind==='研发')return developPage(v.state)
+  if(v.kind==='测算')return economicsPage(resources[v.state.raw],p,v.state)
   if(v.kind==='开发')return resourcePage(resourceFor(p),p)
   if(v.kind==='部位')return navigatePart(p,v.chemical)
   if(v.kind==='物质')return compound(v.chemical)
@@ -85,7 +89,11 @@ const Lab=(()=>{
   if(v.kind==='模拟'){
    processPage(p)
    sliders.forEach(([id],i)=>$('#'+id).value=v.state[i])
-   $('#heat').dispatchEvent(new Event('input',{bubbles:true}))
+   $(v.state[5]===3?'#cold':'#heat').dispatchEvent(new Event('input',{bubbles:true}))
+   if(v.state[4]){
+    if(v.state[4].micro)$('#micro').click()
+    $('#split').value=v.state[4].split;$('#split').oninput()
+   }
   }
  }
  function showItem(v,refresh){
@@ -145,7 +153,7 @@ const Lab=(()=>{
   studio.classList.add('lab-page')
   const refs=existing?.refs||[...new Set(items.flatMap(v=>v.refs||[]))]
   const single=items.length===1?items[0]:null
-  const reportType=single&&({部位:'成分分析',对比:'文献对比',方案:'实验设计方案',开发:'副产物开发调研',模拟:'加工模拟',数据:'数据分析',选题:'选题分析',问答:single.level==='科普解答'?'科普知识卡片':single.level==='企业研判'?'企业品质排查单':'研究问题分析'})[single.kind]
+  const reportType=single&&({排查:"品质排查单",配方:"配方核查单",研发:"研发初案",测算:"经济测算",部位:'成分分析',对比:'文献对比',方案:'实验设计方案',开发:'副产物开发调研',模拟:'加工模拟',数据:'数据分析',选题:'选题分析',问答:single.level==='科普解答'?'科普知识卡片':single.level==='企业研判'?'企业品质排查单':'研究问题分析'})[single.kind]
   const title=existing?.title||(single?single.title.slice(0,80)+' · '+(reportType||single.kind):active().name+' · 研究报告')
   const text=existing?.text??(items.map(v=>{
    const ids=(v.refs||[]).map(id=>refs.indexOf(id)+1).filter(Boolean)

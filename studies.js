@@ -164,6 +164,11 @@ function reply(node,item){
  if(p){
   if(i===0)button(actions,'查看部位',()=>navigatePart(p,scope.chemical)).className='pill'
   if(i===1&&resourceFor(p))button(actions,'开发路线与标准',()=>resourcePage(resourceFor(p),p)).className='pill'
+  if(i===1){
+   Lab.action(actions,'品质排查',()=>qualityPage({sample:p.id,notes:q}))
+   Lab.action(actions,'配方核查',()=>formulaPage({sample:p.id}))
+   Lab.action(actions,'产品研发',()=>developPage({sample:p.id,brief:q}))
+  }
   if(i===1)button(actions,'核查加工条件',()=>processPage(p)).className='pill'
   if(cite)button(actions,'对比文献',()=>comparisonPage(p,refs.length>1?refs.map(r=>r.id):recommend(p,q).slice(0,2))).className='pill'
   button(actions,'探索关系',()=>networkPage(p,scope.chemical)).className='pill'

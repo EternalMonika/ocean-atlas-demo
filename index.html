@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css?v=2.2">
+<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css?v=2.3">
 <link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="explore.css?v=2.2">
-<link rel="stylesheet" href="research.css?v=2.2">
-<link rel="stylesheet" href="workspace.css?v=2.2">
+<link rel="stylesheet" href="explore.css?v=2.3">
+<link rel="stylesheet" href="research.css?v=2.3">
+<link rel="stylesheet" href="workspace.css?v=2.3">
+<link rel="stylesheet" href="industry.css?v=2.3">
 <body>
 <div class="demo-tag">非官方演示 · 未接入 AI</div>
 <aside>
@@ -22,12 +23,14 @@
 <button class="destination" id="design"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg>实验设计</button>
 <button class="destination" id="analysis"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4M13 16V6m5 10V9"/></svg>数据分析</button>
 <button class="destination" id="reports"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>我的报告</button>
-</details>
-<details open class="group"><summary>研究工具</summary>
 <button class="destination" id="papers"><svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8zM5 8h2m10 0h2M5 12h2m10 0h2"/></svg>文献对比</button>
+<button class="destination" id="references"><svg viewBox="0 0 24 24"><path d="M5 19V5q0-2 3-2h12v15H8q-5 1-2 4h14M9 8h7m-7 4h5"/></svg>参考文献</button></details>
+<details open class="group"><summary>产业应用</summary>
 <button class="destination" id="process"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M6 16l5-6 4 3 6-9"/></svg>加工模拟</button>
+<button class="destination" id="quality"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4M3 5V3h4m10 18h4v-2"/></svg>品质排查</button>
 <button class="destination" id="resources"><svg viewBox="0 0 24 24"><path d="M11 19C4 21 2 15 3 9q6 0 8 5M11 21Q9 4 22 3q0 14-10 13m0-1 5-6"/></svg>副产物利用</button>
-<button class="destination" id="references"><svg viewBox="0 0 24 24"><path d="M5 19V5q0-2 3-2h12v15H8q-5 1-2 4h14M9 8h7m-7 4h5"/></svg>参考文献</button></details><strong>历史对话</strong><nav id="recent"></nav>
+<button class="destination" id="formula"><svg viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v15H4V6a2 2 0 0 1 2-2Zm2 0V2h8v2M8 10h8m-8 5 2 2 5-5"/></svg>配方核查</button>
+<button class="destination" id="develop"><svg viewBox="0 0 24 24"><path d="M8 17c0-4-4-4-4-9a8 7 0 0 1 16 0c0 5-4 5-4 9ZM9 21h6M12 9v8"/></svg>产品研发</button></details><strong>历史对话</strong><nav id="recent"></nav>
 <footer>
 <button id="plan"><svg viewBox="0 0 24 24"><path d="m2 5 6 4 4-6 4 6 6-4-3 12H5zM6 21h12"/></svg>会员计划</button>
 <button id="help"><svg viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v12q0 2-2 2H7l-5 4V5q0-2 2-2M12 7v5m0 3v.2"/></svg>反馈与帮助</button>
@@ -114,10 +117,10 @@
 </main>
 <dialog><button id="close" aria-label="关闭">×</button><h2></h2><div id="details"></div></dialog>
 <dialog id="drawer"><button id="dismiss" aria-label="关闭面板">×</button><div id="panel"></div></dialog>
-<script src="specimens.js?v=2.2"></script><script src="catalogue.js?v=2.2"></script>
-<script src="library.js?v=2.2"></script><script src="context.js?v=2.2"></script><script src="app.js?v=2.2"></script>
-<script src="atlas.js?v=2.2"></script><script src="studio.js?v=2.2"></script><script src="conformers.js?v=2.2"></script><script src="molecules.js?v=2.2"></script>
-<script src="studies.js?v=2.2"></script><script src="network.js?v=2.2"></script><script src="layers.js?v=2.2"></script><script src="assets/fflate-0.8.2.js"></script>
-<script src="formats.js?v=2.2"></script><script src="desk.js?v=2.2"></script>
-<script src="research-flow.js?v=2.2"></script><script src="analysis.js?v=2.2"></script>
-</body></html>
+<script src="specimens.js?v=2.3"></script><script src="catalogue.js?v=2.3"></script>
+<script src="library.js?v=2.3"></script><script src="context.js?v=2.3"></script><script src="app.js?v=2.3"></script>
+<script src="atlas.js?v=2.3"></script><script src="studio.js?v=2.3"></script><script src="conformers.js?v=2.3"></script><script src="molecules.js?v=2.3"></script>
+<script src="studies.js?v=2.3"></script><script src="network.js?v=2.3"></script><script src="layers.js?v=2.3"></script><script src="assets/fflate-0.8.2.js"></script>
+<script src="formats.js?v=2.3"></script><script src="desk.js?v=2.3"></script>
+<script src="research-flow.js?v=2.3"></script><script src="analysis.js?v=2.3"></script>
+<script src="industry.js?v=2.3"></script><script src="products.js?v=2.3"></script></body></html>

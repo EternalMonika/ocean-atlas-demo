@@ -54,7 +54,7 @@ function openStudio(id,title,sub){
 }
 const sliders=[['heat','加热温度',30,120,80,'℃'],['minutes','加热时间',0,60,15,'分钟'],['cold','贮藏温度',-30,10,-18,'℃'],['duration','贮藏时间',0,120,30,'天']]
 function processPage(p=context.p||catalogue.squid.parts.mantle){
- openStudio('process','加工过程模拟','品质变化')
+ openStudio('process','加工过程模拟','产业应用')
  studio.insertAdjacentHTML('beforeend',`<p class="caution">虚构数据，仅演示参数与曲线的联动。不能用于预测实际含量、制定工艺或判断食品安全。</p>
  <div class="lab">
   <div class="sample"><div class="fields" id="samples"></div><div id="mini"></div><div id="adjust"></div></div>
@@ -62,6 +62,7 @@ function processPage(p=context.p||catalogue.squid.parts.mantle){
   <div id="metrics"></div><div id="graph"></div>
   <div id="graph-note"></div><details class="mechanism"><summary>如何读图与核查机制？</summary><p>固定其余条件，拖动时间滑块观察虚线处的三个读数。改变温度会重新绘制整条曲线。数值只表示示例函数的响应，不代表百分比或浓度。</p><p id="explain"></p></details><div class="tools" id="lab-tools"></div></div>
  </div>`)
+ const scene=makeScene()
  const field=$('#adjust')
  field.innerHTML=sliders.map(([id,name,min,max,val])=>`<label>${name}<output id="${id}-out"></output><input id="${id}" type="range" min="${min}" max="${max}" value="${val}"></label>`).join('')
  const colors=['#097ce0','#009c95','#ef873a']
@@ -75,6 +76,7 @@ function processPage(p=context.p||catalogue.squid.parts.mantle){
    return [100*(1-Math.exp(-2.4*a-.6*b)),85*(1-Math.exp(-a-1.4*b)),12+72*(1-Math.exp(-.45*a-1.35*b))]
   }
   const value=sim(time,days)
+  scene.update(p,value,heat,time,cold,days)
   const max=sliders[variable][3],cur=variable===1?time:days
   const labels=['蛋白质变性','质构变化',p.species==='美洲大赤鱿'?'甲醛变化':'成分变化']
   $('#metrics').innerHTML=labels.map((v,i)=>'<div style="color:'+colors[i]+'">'+v+'<b>'+value[i].toFixed(1)+'</b></div>').join('')
@@ -93,14 +95,12 @@ function processPage(p=context.p||catalogue.squid.parts.mantle){
   $('#explain').textContent=p.species==='美洲大赤鱿'?'文献对大赤鱿上清液的研究涉及氧化三甲胺受热转化与甲醛形成。核对样品类型、温度和 pH 后再讨论实际变化。曲线没有使用该论文的数据。':'比较组织变化时，可把蛋白质结构变化作为解释质构差异的待验证假设，同时核对含水量、取样组织和检测方法。'
   const tools=$('#lab-tools');tools.replaceChildren()
   button(tools,'相关文献',()=>evidence(p.species==='美洲大赤鱿'?9:topic(p.title))).className='pill'
-  Lab.attach(tools,()=>({kind:'模拟',part:p.id,title:p.title+'加工模拟',refs:[p.species==='美洲大赤鱿'?9:topic(p.title)],state:[heat,time,cold,days],text:p.title+' · 虚构模拟指数，不能用于工艺决策。\n加热 '+heat+' ℃、'+time+' 分钟，贮藏 '+cold+' ℃、'+days+' 天。\n'+labels.map((s,i)=>s+' '+value[i].toFixed(1)).join('，')}))
+  Lab.attach(tools,()=>({kind:'模拟',part:p.id,title:p.title+'加工模拟',refs:[p.species==='美洲大赤鱿'?9:topic(p.title)],state:[heat,time,cold,days,scene.snapshot(),variable],text:p.title+' · 虚构模拟指数，不能用于工艺决策。\n加热 '+heat+' ℃、'+time+' 分钟，贮藏 '+cold+' ℃、'+days+' 天。\n'+labels.map((s,i)=>s+' '+value[i].toFixed(1)).join('，')}))
+  Lab.action(tools,'品质排查',()=>qualityPage({sample:p.id,stage:variable===1?'加热后':'贮藏后',notes:'加工模拟条件（示意）　'+heat+' ℃ / '+time+' 分钟，'+cold+' ℃ / '+days+' 天'}))
   button(tools,'带条件提问',()=>draft(p.title+'在 '+heat+' ℃ 加热 '+time+' 分钟、'+cold+' ℃ 贮藏 '+days+' 天时，如何研究其'+p.focus+'变化？请区分实测证据和假设。')).className='primary'
  }
  function change(v){
   p=v;context.choose(p)
-  const s=catalogue[p.id.split('-')[0]]
-  $('#mini').innerHTML='<svg class="plate" viewBox="0 0 760 620">'+specimenArt.defs+s.draw()+'</svg>'
-  $('#mini [data-part="'+p.key+'"]').classList.add('chosen')
   draw()
  }
  field.oninput=e=>{variable=['heat','minutes'].includes(e.target.id)?1:3;draw()}
@@ -122,7 +122,7 @@ function resourceFor(p){
  return resources[i]
 }
 function resourcePage(r,source){
- openStudio('resources','副产物开发利用','资源与技术')
+ openStudio('resources','副产物开发利用','产业应用')
  const p=source||entries.find(v=>r.id===v.id)
  context.choose(p)
  const s=catalogue[p.id.split('-')[0]]
@@ -138,11 +138,13 @@ function resourcePage(r,source){
  <p class="muted">专利与文献仅供技术调研，原料物种可能不同，未作商业可行性或合规判断。</p>
  <div id="reuse-actions" class="tools"></div></div></div>`)
  $('#mini [data-part="'+p.key+'"]').classList.add('chosen')
+ resourceTabs(r,p,false)
  for(const v of resources)button($('#resource-list'),v.name,()=>resourcePage(v)).setAttribute('aria-pressed',String(v===r))
  $('#source-paper').onclick=()=>evidence(topic(p.title))
  button($('#reuse-actions'),'查看部位',()=>{navigatePart(p)}).className='pill'
  Lab.attach($('#reuse-actions'),()=>({kind:'开发',title:p.species+' · '+r.name+'开发',part:p.id,refs:[topic(p.title)],
   text:'目标产品　'+r.use+'\n原料　'+p.title+'\n成分线索　'+r.component+'\n开发方向　'+r.route+'\n参考专利　'+r.patent+' https://patents.google.com/patent/'+r.num+'/zh\n标准核查　'+r.standard+'。请复核适用版本。\n待补充　收率、稳定性、设备、能耗及销售成本。现有资料不足以判定商业可行性。'}))
+ Lab.action($('#reuse-actions'),'测算成本',()=>economicsPage(r,p))
  button($('#reuse-actions'),'咨询开发方向',()=>draft('以'+p.species+'的'+r.name+'为原料开展'+r.use+'，应比较哪些技术路线和评价指标？')).className='primary'
 }
 $('#resources').onclick=()=>context.p&&resourceFor(context.p)?resourcePage(resourceFor(context.p),context.p):resourcePage(resources[0])

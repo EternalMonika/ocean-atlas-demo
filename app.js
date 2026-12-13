@@ -117,7 +117,7 @@ function switchPage(id){
  clearTimeout(hoverTimer)
  closeThinking()
  const exploring=id!=='home'
- const studio=['process','resources','network','papers','molecules','desk','explore','design','analysis','reports'].includes(id)
+ const studio=['process','resources','network','papers','molecules','desk','explore','design','analysis','reports','quality','formula','develop'].includes(id)
  const parent=$('#'+id)?.closest('details');if(parent)parent.open=true
  if(id==='home')renderScope()
  document.dispatchEvent(new CustomEvent('labroute',{detail:id}))
