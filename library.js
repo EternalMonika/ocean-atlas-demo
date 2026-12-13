@@ -164,6 +164,7 @@ function evidence(id,onlySaved=false,sample=context.p){
   catch{const box=document.createElement('textarea');box.value=ref;div.append(box);box.select()}
  }
  button(div,'继续追问',()=>draft('《'+p.title+'》的研究结论适用于哪些样品和实验条件？',!!current&&!$('#thread').hidden&&$('.active:not(.exploring)')!==null)).className='primary'
+ Lab.attach(div,()=>({kind:'文献',title:p.title,text:p.summary+'\nDOI '+p.doi,part:sample?.id,refs:[id]}),false)
  button(div,'查看文献列表',()=>listPapers(onlySaved)).className='more'
 }
 function answer(item){

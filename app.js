@@ -114,11 +114,13 @@ function historyList(){
  all.insertAdjacentHTML('beforeend',' <svg style="width:13px;height:13px;vertical-align:middle" viewBox="0 0 24 24"><path d="M12 4H4v16h16v-8M14 10l7-7m-6 0h6v6"/></svg>')
 }
 function switchPage(id){
+ clearTimeout(hoverTimer)
  closeThinking()
  const exploring=id!=='home'
- const studio=['process','resources','network','papers','molecules'].includes(id)
+ const studio=['process','resources','network','papers','molecules','desk','explore','design','analysis','reports'].includes(id)
  const parent=$('#'+id)?.closest('details');if(parent)parent.open=true
  if(id==='home')renderScope()
+ document.dispatchEvent(new CustomEvent('labroute',{detail:id}))
  $('#studio').hidden=!studio
  if(!studio)$('#studio').replaceChildren()
  $('#atlas').hidden=!exploring||studio

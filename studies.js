@@ -109,6 +109,8 @@ function comparisonPage(p=context.p||catalogue.squid.parts.mantle,ids=basket){
   $('#verdict').textContent='比较提示　'+(diff?'以下字段不同：'+diff+'。请分组解读，不能直接合并数值。':'核对全文中的取样和检测方法后再比较。')+(basket.includes(10)&&basket.includes(11)?' 两项研究的物种与加热方式均不同，不能拼成一条时间与硬度曲线。':'')
   $('#export-papers').onclick=()=>saveCSV([['核查对象',p.title,context.method],['文献',...sources.map(s=>s.title)],...data,['适用性',...basket.map(i=>assess(i,p,'',context.method).slice(1).join(' · '))],['DOI',...sources.map(s=>s.doi)]],'文献对比.csv')
   const actions=$('#comparison-actions');actions.replaceChildren()
+  Lab.attach(actions,()=>({kind:'对比',title:p.title+'文献对比',part:p.id,method:context.method,refs:[...basket],
+   text:sources.map(s=>s.title+'\n'+axes.map((a,i)=>a+'　'+indexed[s.id].rows[i]).join('，')+'\n'+assess(s.id,p,'',context.method).slice(1).join(' · ')).join('\n\n')+'\n'+$('#verdict').textContent}))
   button(actions,'返回部位图谱',()=>navigatePart(p)).className='pill'
   button(actions,'带入问答',()=>draft('针对'+p.title+'，请对比'+sources.map(s=>'《'+s.title+'》').join('与')+'的研究条件，哪些结论能直接使用？')).className='primary'
  }
@@ -166,6 +168,9 @@ function reply(node,item){
   if(cite)button(actions,'对比文献',()=>comparisonPage(p,refs.length>1?refs.map(r=>r.id):recommend(p,q).slice(0,2))).className='pill'
   button(actions,'探索关系',()=>networkPage(p,scope.chemical)).className='pill'
  }
+ const summary=[...node.querySelectorAll(':scope > div:not(.tools)')].map(v=>[...v.childNodes].map(z=>z.textContent).join('\n')).join('\n')
+ Lab.attach(actions,()=>({kind:'问答',level,part:p?.id,title:q,chemical:scope.chemical,method:scope.method,text:'问题　'+q+'\n'+level+' · 预设回答\n'+summary,refs:cite?(refs.length?refs.map(s=>s.id):[id]):[]}))
+ if(i===2&&p)Lab.action(actions,'实验设计',()=>{context.set(p,scope.chemical,scope.method);designPage({question:q})})
  const change=document.createElement('div')
  change.className='views';change.append('切换视角')
  for(const option of levels){

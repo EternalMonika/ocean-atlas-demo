@@ -78,6 +78,7 @@ function selectPart(part){
  button(actions,'关系图谱',()=>networkPage(part)).className='pill'
  button(actions,'相关文献',()=>evidence(topic(part.title))).className='pill'
  button(actions,'加工模拟',()=>processPage(part)).className='pill'
+ Lab.attach(actions,()=>({kind:'部位',title:part.title,text:part.note+'\n代表性成分　'+part.chemicals+'等。仅为示例，未列出不代表不含。',part:part.id,chemical:context.chemical,refs:[topic(part.title)]}))
  if(resourceFor(part))button(actions,'开发利用',()=>resourcePage(resourceFor(part),part)).className='pill'
 }
 function explore(s,target){

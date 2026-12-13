@@ -80,6 +80,7 @@ function compound(c){
  else panelBody.insertAdjacentHTML('beforeend','<p>此处关联大赤鱿加热研究，不标注组织实测含量。</p>')
  button(panelBody,'查看知识关系图谱',()=>networkPage(p,c)).className='more'
  button(panelBody,'查看主题文献',()=>evidence(topic(p.title+c))).className='more'
+ Lab.attach(panelBody,()=>({kind:'物质',title:c,chemical:c,part:p.id,text:(m?m.name+' · '+m.formula+' · PubChem CID '+m.cid+'\n':'')+'关联部位　'+(hits.map(v=>v.title).join('、')||'加工研究示例')}),false)
  button(panelBody,'带入问答',()=>draft(c==='甲醛'?'大赤鱿加热研究能否解释特定样品的甲醛含量？':p.title+'中的'+c+'有哪些研究依据？')).className='primary'
 }
 function moleculePage(){

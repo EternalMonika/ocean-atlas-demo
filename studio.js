@@ -93,6 +93,7 @@ function processPage(p=context.p||catalogue.squid.parts.mantle){
   $('#explain').textContent=p.species==='美洲大赤鱿'?'文献对大赤鱿上清液的研究涉及氧化三甲胺受热转化与甲醛形成。核对样品类型、温度和 pH 后再讨论实际变化。曲线没有使用该论文的数据。':'比较组织变化时，可把蛋白质结构变化作为解释质构差异的待验证假设，同时核对含水量、取样组织和检测方法。'
   const tools=$('#lab-tools');tools.replaceChildren()
   button(tools,'相关文献',()=>evidence(p.species==='美洲大赤鱿'?9:topic(p.title))).className='pill'
+  Lab.attach(tools,()=>({kind:'模拟',part:p.id,title:p.title+'加工模拟',refs:[p.species==='美洲大赤鱿'?9:topic(p.title)],state:[heat,time,cold,days],text:p.title+' · 虚构模拟指数，不能用于工艺决策。\n加热 '+heat+' ℃、'+time+' 分钟，贮藏 '+cold+' ℃、'+days+' 天。\n'+labels.map((s,i)=>s+' '+value[i].toFixed(1)).join('，')}))
   button(tools,'带条件提问',()=>draft(p.title+'在 '+heat+' ℃ 加热 '+time+' 分钟、'+cold+' ℃ 贮藏 '+days+' 天时，如何研究其'+p.focus+'变化？请区分实测证据和假设。')).className='primary'
  }
  function change(v){
@@ -140,6 +141,8 @@ function resourcePage(r,source){
  for(const v of resources)button($('#resource-list'),v.name,()=>resourcePage(v)).setAttribute('aria-pressed',String(v===r))
  $('#source-paper').onclick=()=>evidence(topic(p.title))
  button($('#reuse-actions'),'查看部位',()=>{navigatePart(p)}).className='pill'
+ Lab.attach($('#reuse-actions'),()=>({kind:'开发',title:p.species+' · '+r.name+'开发',part:p.id,refs:[topic(p.title)],
+  text:'目标产品　'+r.use+'\n原料　'+p.title+'\n成分线索　'+r.component+'\n开发方向　'+r.route+'\n参考专利　'+r.patent+' https://patents.google.com/patent/'+r.num+'/zh\n标准核查　'+r.standard+'。请复核适用版本。\n待补充　收率、稳定性、设备、能耗及销售成本。现有资料不足以判定商业可行性。'}))
  button($('#reuse-actions'),'咨询开发方向',()=>draft('以'+p.species+'的'+r.name+'为原料开展'+r.use+'，应比较哪些技术路线和评价指标？')).className='primary'
 }
 $('#resources').onclick=()=>context.p&&resourceFor(context.p)?resourcePage(resourceFor(context.p),context.p):resourcePage(resources[0])

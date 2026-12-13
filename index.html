@@ -1,20 +1,28 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css?v=2.1">
+<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css?v=2.2">
 <link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="explore.css?v=2.1">
-<link rel="stylesheet" href="research.css?v=2.1">
+<link rel="stylesheet" href="explore.css?v=2.2">
+<link rel="stylesheet" href="research.css?v=2.2">
+<link rel="stylesheet" href="workspace.css?v=2.2">
 <body>
 <div class="demo-tag">非官方演示 · 未接入 AI</div>
 <aside>
 <img class="logo" src="assets/navbar_logo.png" alt="文基智能">
 <button id="fresh"><span>＋</span>开启新话题</button>
 <button class="destination" id="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 17a10 10 0 1 1 4 4L2 22z"/></svg>聊天</button>
+<button class="destination" id="desk"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v12H3zM3 6V4h7l2 2h8v2"/></svg>我的工作台</button>
 <details open class="group"><summary>知识探索</summary>
 <button class="destination" id="crustacean"><svg viewBox="0 0 24 24"><path d="M7 10C2 10 1 6 3 3l2 3 3-2c1 2 0 4-1 6l1 2m9-2c5 0 6-4 4-7l-2 3-3-2c-1 2 0 4 1 6l-1 2M5 14q0-4 7-4t7 4q0 5-7 5t-7-5ZM2 12l3 1m-4 4 4-2m-2 6 4-3m15-6-3 1m4 4-4-2m2 6-4-3"/><path d="M10 13v.5m4-.5v.5"/></svg>甲壳类</button>
 <button class="destination" id="cephalopod"><svg viewBox="0 0 24 24"><g transform="rotate(28 12 12)"><path d="M8 13C7 8 10 2 12 1c2 1 5 7 4 12q-4 2-8 0ZM10 4Q2 8 6 10l2 1m6-7q8 4 4 6l-2 1M9 14q0 5-4 5m6-5q0 7-3 8m5-8q-1 7 2 8m0-8q0 5 4 5"/></g></svg>头足类</button>
 <button class="destination" id="network"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7M8 18h8"/></svg>知识关系图谱</button>
 <button class="destination" id="molecules"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>化学物质库</button></details>
+<details open class="group"><summary>科研助手</summary>
+<button class="destination" id="explore"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM16 8l-2.4 5.6L8 16l2.4-5.6Z"/></svg>科研探索</button>
+<button class="destination" id="design"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg>实验设计</button>
+<button class="destination" id="analysis"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4M13 16V6m5 10V9"/></svg>数据分析</button>
+<button class="destination" id="reports"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg>我的报告</button>
+</details>
 <details open class="group"><summary>研究工具</summary>
 <button class="destination" id="papers"><svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8zM5 8h2m10 0h2M5 12h2m10 0h2"/></svg>文献对比</button>
 <button class="destination" id="process"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M6 16l5-6 4 3 6-9"/></svg>加工模拟</button>
@@ -106,7 +114,10 @@
 </main>
 <dialog><button id="close" aria-label="关闭">×</button><h2></h2><div id="details"></div></dialog>
 <dialog id="drawer"><button id="dismiss" aria-label="关闭面板">×</button><div id="panel"></div></dialog>
-<script src="specimens.js?v=2.1"></script><script src="catalogue.js?v=2.1"></script>
-<script src="library.js?v=2.1"></script><script src="context.js?v=2.1"></script><script src="app.js?v=2.1"></script>
-<script src="atlas.js?v=2.1"></script><script src="studio.js?v=2.1"></script><script src="conformers.js?v=2.1"></script><script src="molecules.js?v=2.1"></script>
-<script src="studies.js?v=2.1"></script><script src="network.js?v=2.1"></script><script src="layers.js?v=2.1"></script></body></html>
+<script src="specimens.js?v=2.2"></script><script src="catalogue.js?v=2.2"></script>
+<script src="library.js?v=2.2"></script><script src="context.js?v=2.2"></script><script src="app.js?v=2.2"></script>
+<script src="atlas.js?v=2.2"></script><script src="studio.js?v=2.2"></script><script src="conformers.js?v=2.2"></script><script src="molecules.js?v=2.2"></script>
+<script src="studies.js?v=2.2"></script><script src="network.js?v=2.2"></script><script src="layers.js?v=2.2"></script><script src="assets/fflate-0.8.2.js"></script>
+<script src="formats.js?v=2.2"></script><script src="desk.js?v=2.2"></script>
+<script src="research-flow.js?v=2.2"></script><script src="analysis.js?v=2.2"></script>
+</body></html>
