@@ -48,7 +48,7 @@ const Lab=(()=>{
   studio.classList.add('lab-page')
   const bar=document.createElement('div');bar.className='project-head'
   studio.insertBefore(bar,$('#studio h2'));bar.append($('#studio h2'))
-  const btn=action(bar,active().name+'　⌄',()=>chooseProject(()=>{btn.textContent=active().name+'　⌄';if(id==='desk')desk();if(id==='reports')reports()}),'pill current-project')
+  const btn=action(bar,active().name+'　⌄',()=>chooseProject(()=>{btn.textContent=active().name+'　⌄';if(id==='desk')desk();if(id==='reports')reports();document.dispatchEvent(new Event('projectchange'))}),'pill current-project')
   btn.title='切换或新建项目'
  }
  function chooseProject(done,rename=false){
@@ -78,6 +78,9 @@ const Lab=(()=>{
   if(v.kind==='数据')return analysisPage(v.state)
   if(v.kind==='文献')return evidence(v.refs[0])
   if(v.kind==='对比')return comparisonPage(p,v.refs)
+  if(v.kind==='协作')return teamPage(v.state)
+  if(v.kind==='预测')return forecastPage(v.state)
+  if(v.kind==='识别')return Knowledge.reader(v.state)
   if(v.kind==='排查')return qualityPage(v.state)
   if(v.kind==='配方')return formulaPage(v.state)
   if(v.kind==='研发')return developPage(v.state)
@@ -153,7 +156,7 @@ const Lab=(()=>{
   studio.classList.add('lab-page')
   const refs=existing?.refs||[...new Set(items.flatMap(v=>v.refs||[]))]
   const single=items.length===1?items[0]:null
-  const reportType=single&&({排查:"品质排查单",配方:"配方核查单",研发:"研发初案",测算:"经济测算",部位:'成分分析',对比:'文献对比',方案:'实验设计方案',开发:'副产物开发调研',模拟:'加工模拟',数据:'数据分析',选题:'选题分析',问答:single.level==='科普解答'?'科普知识卡片':single.level==='企业研判'?'企业品质排查单':'研究问题分析'})[single.kind]
+  const reportType=single&&({协作:'协作简报',预测:'品质预测演示',识别:'文件识读',排查:"品质排查单",配方:"配方核查单",研发:"研发初案",测算:"经济测算",部位:'成分分析',对比:'文献对比',方案:'实验设计方案',开发:'副产物开发调研',模拟:'加工模拟',数据:'数据分析',选题:'选题分析',问答:single.level==='科普解答'?'科普知识卡片':single.level==='企业研判'?'企业品质排查单':'研究问题分析'})[single.kind]
   const title=existing?.title||(single?single.title.slice(0,80)+' · '+(reportType||single.kind):active().name+' · 研究报告')
   const text=existing?.text??(items.map(v=>{
    const ids=(v.refs||[]).map(id=>refs.indexOf(id)+1).filter(Boolean)
@@ -180,5 +183,5 @@ const Lab=(()=>{
  $('#desk').onclick=()=>desk()
  $('#reports').onclick=reports
  document.addEventListener('labroute',()=>studio.classList.remove('lab-page'))
- return {page,action,attach,notify,sample,report,sourceLines,esc}
+ return {page,action,attach,notify,sample,report,sourceLines,esc,active,persist}
 })()

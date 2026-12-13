@@ -117,7 +117,7 @@ function switchPage(id){
  clearTimeout(hoverTimer)
  closeThinking()
  const exploring=id!=='home'
- const studio=['process','resources','network','papers','molecules','desk','explore','design','analysis','reports','quality','formula','develop'].includes(id)
+ const studio=['process','resources','network','papers','molecules','desk','explore','design','analysis','reports','quality','formula','develop','reader','team','vault','forecast'].includes(id)
  const parent=$('#'+id)?.closest('details');if(parent)parent.open=true
  if(id==='home')renderScope()
  document.dispatchEvent(new CustomEvent('labroute',{detail:id}))
@@ -152,6 +152,11 @@ $('#home').onclick=()=>{
 $('form').onsubmit=e=>{
  e.preventDefault()
  if(!input.value.trim())return
+ if($('#cite span').textContent==='私有库'){
+  const q=input.value.trim()
+  input.value='';input.oninput()
+  return Knowledge.ask(q)
+ }
  current=current||[]
  current.push({demo:3,scope:context.capture(input.value.trim()),q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
  records=[current,...records.filter(r=>r!==current)]

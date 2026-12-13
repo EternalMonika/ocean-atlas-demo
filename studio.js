@@ -97,6 +97,7 @@ function processPage(p=context.p||catalogue.squid.parts.mantle){
   button(tools,'相关文献',()=>evidence(p.species==='美洲大赤鱿'?9:topic(p.title))).className='pill'
   Lab.attach(tools,()=>({kind:'模拟',part:p.id,title:p.title+'加工模拟',refs:[p.species==='美洲大赤鱿'?9:topic(p.title)],state:[heat,time,cold,days,scene.snapshot(),variable],text:p.title+' · 虚构模拟指数，不能用于工艺决策。\n加热 '+heat+' ℃、'+time+' 分钟，贮藏 '+cold+' ℃、'+days+' 天。\n'+labels.map((s,i)=>s+' '+value[i].toFixed(1)).join('，')}))
   Lab.action(tools,'品质排查',()=>qualityPage({sample:p.id,stage:variable===1?'加热后':'贮藏后',notes:'加工模拟条件（示意）　'+heat+' ℃ / '+time+' 分钟，'+cold+' ℃ / '+days+' 天'}))
+  Lab.action(tools,'品质预测',()=>forecastPage({sample:p.id,heat,time,cold,days,metric:variable===1?0:1}))
   button(tools,'带条件提问',()=>draft(p.title+'在 '+heat+' ℃ 加热 '+time+' 分钟、'+cold+' ℃ 贮藏 '+days+' 天时，如何研究其'+p.focus+'变化？请区分实测证据和假设。')).className='primary'
  }
  function change(v){

@@ -175,6 +175,7 @@ function reply(node,item){
  }
  const summary=[...node.querySelectorAll(':scope > div:not(.tools)')].map(v=>[...v.childNodes].map(z=>z.textContent).join('\n')).join('\n')
  Lab.attach(actions,()=>({kind:'问答',level,part:p?.id,title:q,chemical:scope.chemical,method:scope.method,text:'问题　'+q+'\n'+level+' · 预设回答\n'+summary,refs:cite?(refs.length?refs.map(s=>s.id):[id]):[]}))
+ Lab.action(actions,'多智能体协作',()=>teamPage({q,sample:p?.id,level:i}))
  if(i===2&&p)Lab.action(actions,'实验设计',()=>{context.set(p,scope.chemical,scope.method);designPage({question:q})})
  const change=document.createElement('div')
  change.className='views';change.append('切换视角')

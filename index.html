@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css?v=2.3">
+<title>海洋知识图谱 · 非官方前端演示</title><link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css?v=2.4">
 <link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="explore.css?v=2.3">
-<link rel="stylesheet" href="research.css?v=2.3">
-<link rel="stylesheet" href="workspace.css?v=2.3">
-<link rel="stylesheet" href="industry.css?v=2.3">
+<link rel="stylesheet" href="explore.css?v=2.4">
+<link rel="stylesheet" href="research.css?v=2.4">
+<link rel="stylesheet" href="workspace.css?v=2.4">
+<link rel="stylesheet" href="industry.css?v=2.4">
+<link rel="stylesheet" href="advanced.css?v=2.4">
 <body>
 <div class="demo-tag">非官方演示 · 未接入 AI</div>
 <aside>
@@ -13,6 +14,12 @@
 <button id="fresh"><span>＋</span>开启新话题</button>
 <button class="destination" id="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 17a10 10 0 1 1 4 4L2 22z"/></svg>聊天</button>
 <button class="destination" id="desk"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v12H3zM3 6V4h7l2 2h8v2"/></svg>我的工作台</button>
+<details open class="group"><summary>智能工具</summary>
+<button class="destination" id="reader"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 12h16M9 8h6m-6 8h4"/></svg>多模态识别</button>
+<button class="destination" id="team"><svg viewBox="0 0 24 24"><path d="M8 18v-1a4 4 0 0 1 8 0v1M9 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 17v-1a4 4 0 0 1 4-4m12 0a4 4 0 0 1 4 4v1M5 5a3 3 0 0 0 0 5m14-5a3 3 0 0 1 0 5"/></svg>多智能体协作</button>
+<button class="destination" id="vault"><svg viewBox="0 0 24 24"><path d="M4 5a8 3 0 1 0 16 0A8 3 0 1 0 4 5M4 5v13c0 3 8 4 10 3M4 11q1 3 8 3M20 5v5m-5 6h7v5h-7zm1-1v-1a2.5 2.5 0 0 1 5 0v1"/></svg>私有知识库</button>
+<button class="destination" id="forecast"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 4 6-8m-5 0h5v5"/></svg>品质预测</button>
+</details>
 <details open class="group"><summary>知识探索</summary>
 <button class="destination" id="crustacean"><svg viewBox="0 0 24 24"><path d="M7 10C2 10 1 6 3 3l2 3 3-2c1 2 0 4-1 6l1 2m9-2c5 0 6-4 4-7l-2 3-3-2c-1 2 0 4 1 6l-1 2M5 14q0-4 7-4t7 4q0 5-7 5t-7-5ZM2 12l3 1m-4 4 4-2m-2 6 4-3m15-6-3 1m4 4-4-2m2 6-4-3"/><path d="M10 13v.5m4-.5v.5"/></svg>甲壳类</button>
 <button class="destination" id="cephalopod"><svg viewBox="0 0 24 24"><g transform="rotate(28 12 12)"><path d="M8 13C7 8 10 2 12 1c2 1 5 7 4 12q-4 2-8 0ZM10 4Q2 8 6 10l2 1m6-7q8 4 4 6l-2 1M9 14q0 5-4 5m6-5q0 7-3 8m5-8q-1 7 2 8m0-8q0 5 4 5"/></g></svg>头足类</button>
@@ -86,10 +93,11 @@
 <form>
 <div id="scope" hidden></div>
 <textarea aria-label="输入问题" placeholder="输入你想问的问题..."></textarea>
+<button type="button" id="attach" aria-label="添加附件" title="多模态识别"><svg viewBox="0 0 24 24"><path d="M21 11 11 21a6 6 0 0 1-8-9L13 2a4 4 0 1 1 6 6L9 18a2 2 0 1 1-3-3l10-10"/></svg><span>附件</span></button>
 <button type="button" id="refine"><svg viewBox="0 0 24 24"><path d="m3 21 14-14 2 2L5 23zM6 3v6M3 6h6m10 8v6m-3-3h6M16 1v3"/></svg><span>完善问题</span></button>
 <div class="bar">
 <button type="button" id="cite" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 3v18m4-16v16m5-16v16m4-15 5 15"/></svg><span>引用</span><svg viewBox="0 0 24 24"><path d="m5 9 7 6 7-6"/></svg></button>
-<div id="options" hidden><button type="button">知识库</button><button type="button">不引用</button></div>
+<div id="options" hidden><button type="button">知识库</button><button type="button">私有库</button><button type="button">不引用</button></div>
 <button type="button" id="model" aria-haspopup="menu" aria-expanded="false" aria-controls="thinking">
  <span id="model-name">文基智能1.5</span>
  <svg class="intensity" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V10"/><path d="M8 13V6"/><path d="M13 13V2"/></svg>
@@ -117,10 +125,10 @@
 </main>
 <dialog><button id="close" aria-label="关闭">×</button><h2></h2><div id="details"></div></dialog>
 <dialog id="drawer"><button id="dismiss" aria-label="关闭面板">×</button><div id="panel"></div></dialog>
-<script src="specimens.js?v=2.3"></script><script src="catalogue.js?v=2.3"></script>
-<script src="library.js?v=2.3"></script><script src="context.js?v=2.3"></script><script src="app.js?v=2.3"></script>
-<script src="atlas.js?v=2.3"></script><script src="studio.js?v=2.3"></script><script src="conformers.js?v=2.3"></script><script src="molecules.js?v=2.3"></script>
-<script src="studies.js?v=2.3"></script><script src="network.js?v=2.3"></script><script src="layers.js?v=2.3"></script><script src="assets/fflate-0.8.2.js"></script>
-<script src="formats.js?v=2.3"></script><script src="desk.js?v=2.3"></script>
-<script src="research-flow.js?v=2.3"></script><script src="analysis.js?v=2.3"></script>
-<script src="industry.js?v=2.3"></script><script src="products.js?v=2.3"></script></body></html>
+<script src="specimens.js?v=2.4"></script><script src="catalogue.js?v=2.4"></script>
+<script src="library.js?v=2.4"></script><script src="context.js?v=2.4"></script><script src="app.js?v=2.4"></script>
+<script src="atlas.js?v=2.4"></script><script src="studio.js?v=2.4"></script><script src="conformers.js?v=2.4"></script><script src="molecules.js?v=2.4"></script>
+<script src="studies.js?v=2.4"></script><script src="network.js?v=2.4"></script><script src="layers.js?v=2.4"></script><script src="assets/fflate-0.8.2.js"></script>
+<script src="formats.js?v=2.4"></script><script src="desk.js?v=2.4"></script>
+<script src="research-flow.js?v=2.4"></script><script src="analysis.js?v=2.4"></script>
+<script src="industry.js?v=2.4"></script><script src="products.js?v=2.4"></script><script src="knowledge.js?v=2.4"></script><script src="agents.js?v=2.4"></script><script src="forecast.js?v=2.4"></script></body></html>

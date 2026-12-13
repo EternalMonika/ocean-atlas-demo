@@ -255,6 +255,7 @@ function analysisPage(seed={}){
    div.insertAdjacentHTML('beforeend',`<div class="insight"><b>结果解读</b><div>${esc(summary)}</div>${esc(details)}</div><div class="muted">${note}</div>`)
    div.append(actions)
    attach(actions,()=>({kind:'数据',title:source+' · '+modes[mode],text,part:p.id,refs:state.refs||[],state:JSON.parse(JSON.stringify(state))}))
+   action(actions,'试做预测',()=>forecastPage({sample:p.id,source,rows,sim,xi,yi,custom:true}))
    action(actions,'导出结果',()=>xlsx(modes[mode],exportRows))
    action(actions,'复制解读',async()=>{try{await navigator.clipboard.writeText(summary+' '+note);Lab.notify('已复制解读')}catch{const el=panel('结果解读');el.insertAdjacentHTML('beforeend','<textarea></textarea>');el.lastChild.value=summary+' '+note;el.lastChild.select()}})
   }catch(e){div.insertAdjacentHTML('beforeend','<div class="insight" role="alert">'+esc(e.message)+'</div>')}
