@@ -1,16 +1,14 @@
 const $=s=>document.querySelector(s),input=$('textarea'),dialog=$('dialog')
-const sets=[
-[['prawn','搜索亚麻籽油和磷虾油相关的研究'],['squid','秘鲁鱿鱼内源性甲醛生成'],['prawn','厄瓜多尔冷冻南美白虾检验检疫要求']],
-[['crab','如何评价中华绒螯蟹的食用品质？'],['shrimp','虾类的鲜度指标有哪些？'],['squid','冷冻贮藏如何影响鱿鱼的质构？']]]
 let group=0,records=[],current=null
 try{records=JSON.parse(localStorage.oceanDemoChats||'[]')}catch{}
 function button(parent,label,action){
  const b=document.createElement('button')
  b.textContent=label;b.onclick=action;parent.append(b);return b
 }
+function levelIndex(){return levels.indexOf(selectedLevel)}
 function cards(){
  $('#cards').replaceChildren()
- for(const [img,title] of sets[group]){
+ for(const [img,title] of examples[levelIndex()].slice(group*3,group*3+3)){
  const b=button($('#cards'),'',()=>{input.value=title;input.oninput();input.focus()})
  b.className='card'
  b.innerHTML='<img alt="" src="assets/'+img+'.webp"><span>知识库</span><b>'+title+'<i><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></i></b>'
@@ -39,6 +37,10 @@ const modelName=$('#model-name').textContent
 let selectedLevel=levels[0]
 function selectLevel(option){
  selectedLevel=option
+ input.placeholder=['想了解哪种水产品的营养或食用知识？','请输入产品类型、加工方式或目标市场…','请输入研究对象、实验条件或研究问题…'][levelIndex()]
+ group=0
+ cards()
+ document.dispatchEvent(new Event('levelchange'))
  for(const item of levels)item.setAttribute('aria-checked',String(item===option))
  $('#level').textContent=option.value
  model.dataset.level=levels.indexOf(option)+1
@@ -92,7 +94,12 @@ document.addEventListener('focusin',e=>{
  if(!e.target.closest('#model, #thinking'))closeThinking()
 })
 window.addEventListener('resize',placeThinking)
-input.oninput=()=>$('#send').disabled=!input.value.trim()
+input.oninput=()=>{
+ $('#send').disabled=!input.value.trim()
+ const suggest=/含量|如何|多少|加工|温度|冻|变化/.test(input.value)&&!input.value.includes('取样条件：')
+ $('#refine').classList.toggle('suggest',suggest)
+ $('#refine span').textContent=suggest?'完善问题 · 补充取样条件':'完善问题'
+}
 input.onkeydown=e=>{
  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(input.value.trim())$('form').requestSubmit()}
 }
@@ -109,7 +116,10 @@ function historyList(){
 function switchPage(id){
  closeThinking()
  const exploring=id!=='home'
- $('#atlas').hidden=!exploring
+ const studio=id==='process'||id==='resources'
+ $('#studio').hidden=!studio
+ if(!studio)$('#studio').replaceChildren()
+ $('#atlas').hidden=!exploring||studio
  $('main').classList.toggle('exploring',exploring)
  document.querySelectorAll('.destination').forEach(el=>{
   if(el.id===id)el.setAttribute('aria-current','page')
@@ -124,15 +134,13 @@ function show(r){
  input.value='';input.oninput()
  const thread=$('#thread');thread.replaceChildren()
  for(const item of r||[]){
- const label=item.level?item.model+' · '+item.level:'前端演示'
- for(const text of [item.q,label+' · '+item.mode+'\n已记录问题。当前未连接 AI 服务或知识库。']){
- const p=document.createElement('p');p.textContent=text;thread.append(p)
- }}
+ const p=document.createElement('p');p.textContent=item.q;thread.append(p,answer(item))
+ }
  historyList();window.scrollTo(0,r?document.body.scrollHeight:0)
 }
 $('#fresh').onclick=()=>show(null)
 $('#home').onclick=()=>{
- if($('#atlas').hidden)return show(null)
+ if(!$('.exploring'))return show(null)
  switchPage('home')
  window.scrollTo(0,current?document.body.scrollHeight:0)
 }
@@ -140,10 +148,14 @@ $('form').onsubmit=e=>{
  e.preventDefault()
  if(!input.value.trim())return
  current=current||[]
- current.push({q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
+ current.push({demo:2,q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
  records=[current,...records.filter(r=>r!==current)]
  try{localStorage.oceanDemoChats=JSON.stringify(records)}catch{}
  show(current);input.focus()
 }
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('video').pause()
-cards();historyList()
+historyList()
+$('#drawer').onclose=()=>{if($('#drawer').open)return;$('#panel').replaceChildren();$('#panel').oninput=$('#panel').onchange=null}
+$('#dismiss').onclick=()=>$('#drawer').close()
+$('#drawer').onclick=e=>{if(e.target===$('#drawer')&&e.clientX<e.target.getBoundingClientRect().left)e.target.close()}
+$('#references').onclick=()=>listPapers()

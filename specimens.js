@@ -44,7 +44,7 @@ const specimenArt = (() => {
    return `<g transform="translate(${x0} ${y0}) rotate(${a})">${shape(d)}${ridge}${joints}${hair}</g>`
   }).join('')
  }
- function crab(){
+ function crab(swimmer=false){
   const legs=region('legs',mirror([
    [[ [291,367],[226,438],[179,471],[151,524],[145,586] ],[15,12,10,7]],
    [[ [266,339],[167,384],[126,416],[88,469],[75,526] ],[18,14,11,7]],
@@ -60,7 +60,7 @@ const specimenArt = (() => {
    '<path class="stipples" d="M160 132Q161 86 210 78L222 118L205 154Q182 165 160 132"/> '+
    repeat(21,i=>{const t=i/20,x=156+57*t,y=124+32*t-13*Math.sin(t*Math.PI);return line(`M${x} ${y} q-9 -8 -4 -${14+6*Math.cos(i*9)}m5 19l-4 9`,'hair')})
   ))
-  const border='M380 211L368 200L360 209L349 202L342 215Q320 224 301 210L284 207L285 224L263 217L267 240L248 237L257 265L242 261Q245 286 252 302Q254 360 286 395Q305 423 342 426L380 427L418 426Q455 423 474 395Q506 360 508 302Q515 286 518 261L503 265L512 237L493 240L497 217L475 224L476 207L459 210Q440 224 418 215L411 202L400 209L392 200Z'
+  const border=swimmer?'M380 211l-16 -10 -10 10 -16 -7 -16 13 -28 -9 -9 16 -28 1 8 12 -26 1 9 14 -28 2 12 15 -57 6 57 34 Q257 368 297 394Q380 437 463 394Q503 368 528 309L585 275L528 269L540 254L512 252L521 238L495 237L503 225L475 224L466 208L438 217L422 204L406 211L396 201Z':'M380 211L368 200L360 209L349 202L342 215Q320 224 301 210L284 207L285 224L263 217L267 240L248 237L257 265L242 261Q245 286 252 302Q254 360 286 395Q305 423 342 426L380 427L418 426Q455 423 474 395Q506 360 508 302Q515 286 518 261L503 265L512 237L493 240L497 217L475 224L476 207L459 210Q440 224 418 215L411 202L400 209L392 200Z'
   const shell=region('shell',mirror(
    line('M353 220Q347 192 329 170M366 213Q369 193 361 188','rim')+
    shape('M332 225Q313 202 308 190Q300 183 294 194Q296 217 309 232Z')+
@@ -80,7 +80,8 @@ const specimenArt = (() => {
   const ovary=region('ovary',shape('M380 343Q356 335 357 313C357 288 324 281 317 293Q310 304 332 311Q344 316 340 339C338 356 306 353 310 371C314 392 356 375 370 363Q380 356 390 363C404 375 446 392 450 371C454 353 422 356 420 339Q416 316 428 311Q450 304 443 293C436 281 403 288 403 313Q404 335 380 343Z','roe')+
    mirror(line('M320 367Q337 368 354 352M328 298Q348 301 349 316','glint')+
    repeat(12,i=>disc(318+i*3.5,372-13*(i/12)**2+3*Math.sin(i*6.9),1.6,'speck'))))
-  return legs+claws+shell+gland+ovary
+  const fins=mirror(shape('M151 513Q110 520 132 592Q176 572 159 518Z')+line('M151 525L135 583M152 531L145 572','glint'))
+  return (swimmer?legs.replace('>', '>'+fins)+claws.replace(/<path class="detail hair"[^>]+>/g,''):legs+claws)+shell+gland+ovary
  }
 
  function squid(){
@@ -131,6 +132,39 @@ const specimenArt = (() => {
     line('M370 174Q359 195 371 217','glint'))
   return '<g transform="rotate(32 380 310)">'+fins+head+mantle+digestive+ink+'</g>'
  }
- return {defs,crab,squid}
-})()
 
+
+ function shrimp(){
+  const feelers=line('M209 252C-90 179 132 6 464 61M210 254C-50 260 144 360 62 456M199 250Q98 270 69 232','rim')
+  const legs=repeat(5,i=>leg([[220+i*26,276],[180+i*27,348],[165+i*22,404],[119+i*22,441]],[6,4,3]))
+  const fan=region('tail',repeat(5,i=>'<g transform="rotate('+(i*22-34)+' 512 428)">'+shape('M510 419Q383 434 373 500Q458 523 523 443Z')+line('M501 439Q433 462 388 493M480 459L404 490')+'</g>'))
+  const abdomen=region('abdomen',
+   repeat(5,i=>'<g transform="rotate('+(i*21)+' 419 317)">'+shape('M407 250Q395 274 423 299Q421 263 438 245Z')+'</g>')+
+   repeat(6,i=>'<g transform="rotate('+(i*21)+' 419 317)">'+shape('M365 146Q399 117 454 138Q465 197 445 264Q416 243 380 259Q345 231 365 146Z','soft')+line('M374 157Q412 139 447 148','glint')+line('M380 249Q410 230 435 244M375 176Q400 160 439 169','fine')+'</g>'))
+  const carapace=region('head',feelers+legs+shape('M376 133Q292 100 193 202L81 179L133 204L126 210L151 216L147 223L185 226L163 252L200 251L174 274L219 268Q284 321 389 261Q409 186 376 133Z','soft')+
+   line('M201 215Q292 132 360 149M214 240Q271 282 365 240','glint')+
+   '<path class="stipples" d="M209 219Q317 117 364 161L385 239Q249 267 209 219"/>'+disc(204,223,16,'eye')+disc(199,218,5,'white'))
+  const joint=shape('M466 368Q503 361 563 393Q556 433 518 448L487 434Q490 407 466 368Z')+line('M492 381Q506 404 500 425','glint')
+  return fan+abdomen.replace('>', '>'+joint)+carapace+region('liver',shape('M260 212Q279 180 335 181Q371 181 350 208Q335 242 276 236Q246 235 260 212Z','organ')+line('M270 214Q308 181 338 191','glint'))
+ }
+ function octopus(){
+  const arms=mirror([
+   'M343 309C229 364 118 215 57 342Q40 420 119 396Q59 389 82 344C136 289 205 433 335 369Z',
+   'M337 335C228 441 71 359 95 484Q117 548 177 482Q109 523 126 464C148 423 270 490 358 379Z',
+   'M340 350C320 449 168 441 205 548Q234 604 277 541Q226 576 231 523C235 483 361 480 380 377Z',
+   'M361 359C371 448 247 540 326 589Q368 601 366 553Q341 603 321 552C307 512 401 449 385 354Z'
+  ].map(d=>shape(d)+line(d.split('Q')[0],'suckers')).join(''))
+  return region('arms',arms)+region('mantle',shape('M307 277C154 26 606 26 453 277Q380 329 307 277Z','soft')+line('M289 197Q279 134 362 108','glint')+'<path class="stipples" d="M290 199Q369 267 471 178L448 249L317 265Z"/>')+
+   region('head',shape('M296 304Q280 244 338 246Q380 259 422 246Q480 245 464 304Q459 365 380 384Q301 365 296 304Z')+mirror(disc(324,287,23,'eye')+disc(320,280,6,'white')+line('M301 256Q320 233 347 255M318 331Q336 353 358 351')))+
+   region('digestive',shape('M340 193Q345 140 377 149Q427 151 412 214Q362 260 340 193Z','organ')+line('M350 186Q352 159 375 161','glint'))
+ }
+ function cuttle(){
+  const ribbons=mirror(shape('M380 40C267 24 214 127 241 187Q213 234 253 270Q232 326 316 355L380 173Z','soft')+repeat(11,i=>line('M310 '+(71+i*24)+'l-'+(36+18*Math.sin(i*.32))+' 21','fine')))
+  const arms=mirror(repeat(4,i=>'<g transform="rotate('+(i*12)+' 380 390)">'+shape('M345 388C309 481 390 517 313 569Q397 542 375 408Z')+line('M352 412Q337 459 354 506','suckers')+'</g>')+shape('M335 406Q188 496 210 555L199 595Q170 566 193 538Q198 470 320 391Z'))
+  return region('fin',ribbons)+region('arms',arms+shape('M302 300Q270 413 380 432Q490 413 458 300Z')+mirror(disc(322,375,23,'eye')+disc(317,367,6,'white')))+
+   region('mantle',shape('M380 45C219 65 268 306 298 341Q380 362 462 341C492 306 541 65 380 45Z','soft')+mirror(repeat(12,i=>line('M'+(319-24*Math.sin(i*.27))+' '+(96+i*20)+'q12 14 32 11','rim'))))+
+   region('bone',shape('M380 72Q303 148 380 321Q457 148 380 72Z','organ')+repeat(12,i=>line('M355 '+(119+i*12)+'q25 10 50 0','fine')))+
+   region('ink',shape('M427 215Q450 206 449 257L424 324Q404 235 427 215Z','ink'))
+ }
+ return {defs,crab,squid,shrimp,octopus,cuttle}
+})()

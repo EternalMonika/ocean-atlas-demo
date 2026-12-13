@@ -1,0 +1,142 @@
+[hidden]{display:none!important}
+:root{--aqua:#007adb;--ink:#143859;--sub:#516f8a;--edge:#d7e6f2;--paper:#f2f9ff}
+aside{scrollbar-width:thin}
+aside>*{flex-shrink:0}
+#recent{max-height:158px;overflow:auto;scrollbar-width:thin}
+@media(max-height:780px){#fresh{margin-bottom:16px}.destination+.destination{margin-top:1px}#recent{min-height:39px;flex:0 1 auto}}
+#refine{font-size:13px;position:absolute;right:20px;bottom:68px;padding:6px 12px;background:#f4f8fc;color:#476484;border-radius:20px}
+#refine.suggest,#refine:hover{background:#e2f1ff;color:#0671cb}
+form>textarea{height:99px;margin-bottom:37px}
+#thread article{background:white;border:1px solid var(--edge);border-radius:16px;padding:20px 24px;margin:18px 0 35px;line-height:1.85}
+article div{margin:10px 0}
+article small,.muted,#graph-note{display:block;color:var(--sub);font-size:13px;margin:14px 0;line-height:1.7}
+.citation{display:inline;margin-left:4px;color:var(--aqua);font-weight:600}
+.tools,.atlas-tools,#species-list,#resource-list,#match-list,#chemicals{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill,.primary,.lookup{border:1px solid #d2e4f0;border-radius:22px;font-size:14px;padding:8px 15px;background:#ffffffcf;color:#34638a;white-space:nowrap}
+.pill:hover,.pill[aria-pressed=true],#atlas-mode,.lookup:focus-within{background:#e9f5ff;border-color:#acd5f8;color:#0572c7}
+.primary{background:#087fd9;color:white;border-color:#087fd9}
+.primary:hover{background:#0069be;color:white}
+#drawer{margin:0 0 0 auto;max-height:100dvh;height:100dvh;max-width:100%;width:min(460px,100vw);border-radius:20px 0 0 20px;padding:33px 28px;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}
+#drawer::backdrop{background:#04274744}
+body:has(#drawer[open]){overflow:hidden}
+#dismiss{float:right;width:32px;height:32px;border-radius:50%;background:#eef6fc;justify-content:center;font-size:23px}
+#panel h2{font-size:22px}#panel h3{margin:10px 0}
+#panel,#studio p{font-size:15px;color:#375672}
+#panel h2,#panel h3,#panel h4,#studio h4{color:var(--ink)}
+#panel h4,#studio h4{margin:22px 0 7px;font-size:16px}
+#panel .primary,#panel .more{margin-top:18px}
+#panel blockquote,#preview{margin:10px 0 15px;background:#eff7ff;border-left:3px solid #4baaf0;border-radius:0 10px 10px 0;padding:14px;white-space:pre-line}
+mark{background:#d6ecff;color:#113b65}
+a,.more{color:#0678bf;text-decoration:none}
+a:hover,.more:hover{text-decoration:underline}
+.paper-link{width:100%;display:block;border-bottom:1px solid #dfebf4;padding:17px 0}
+.paper-link small{margin-top:6px;display:block;color:#587592}
+.kicker,#category-studio{font-size:14px;color:#207999;letter-spacing:2px}
+#panel label,.fields label,#adjust label{display:block;font-size:14px;color:#355d81;min-width:0}
+#panel textarea,select,input{display:block;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:10px;padding:10px;background:white;width:100%;min-width:0;margin-top:5px}
+#panel textarea{height:100px;line-height:1.6}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.atlas-layout{padding-block:clamp(20px,4vh,54px) 12px}
+.atlas-tools{justify-content:space-between;margin-top:20px}
+.lookup{display:flex;gap:8px;align-items:center;width:min(100%,270px)}
+#chemical{margin:0;padding:0;background:transparent;border:0;outline:0}
+#species-list,#resource-list{gap:3px}
+#species-list button,#resource-list button,#graph button{padding:8px 14px;font-size:14px;color:var(--sub);border-radius:20px}
+:is(#species-list,#resource-list,#graph) button[aria-pressed=true]{background:#087fd9;color:white}
+:is(#species-list,#resource-list,#graph) button:hover{box-shadow:0 0 0 1px #98c8ec}
+#match-list{margin-top:14px;color:var(--sub);font-size:13px}
+#match-list button,#chemicals button{font-size:14px;border:1px solid #c5e2f4;border-radius:8px;padding:4px 9px;background:#ffffffbe;color:#1c638d}
+#match-list button:hover,#chemicals button:hover,#match-list .here{background:#d3ecff}
+#match-list .clear{border:0;background:none}
+#drawing{max-width:clamp(400px,calc((100dvh - 296px)*1.226),910px);min-width:0}
+.workspace{padding-block:18px}
+#description{min-height:0;margin-bottom:13px}
+#part-actions{margin-top:17px}
+#part-actions button{font-size:13px;padding:7px 11px}
+#chemicals{gap:5px;color:#50718a;font-size:14px}
+#comparison,.sample,.plot{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 10px 40px #113f7210;padding:22px;min-width:0}
+#comparison{width:100%;font-size:14px}
+#comparison h3{margin:0 0 16px}
+#comparison p{color:var(--sub);line-height:1.8}
+.selection{padding:6px 0;color:#057ade;font-weight:600}
+.selection+.selection{color:#c86616}
+#comparison table{width:100%;font-size:13px;line-height:1.65;border-collapse:collapse;table-layout:fixed;margin-top:13px}
+#comparison td,#comparison th{padding:7px 5px;border-bottom:1px solid #e0edf5;vertical-align:top;text-align:left}
+#comparison th{width:44px;color:var(--sub);font-weight:500}
+#comparison .pill{font-size:13px;padding:6px 10px}
+#comparison td{overflow-wrap:anywhere}
+.second .tissue,.callout.second rect,.callout.second .spot{fill:#ffba73;stroke:#c76721}
+.callout.second .leader{stroke:#d67b22}
+.callout.second text{fill:#5d310c}
+.faded{opacity:.36}
+#studio{min-height:100dvh;background:linear-gradient(145deg,#f8fcff,#eaf6ff);padding:clamp(24px,4vw,70px);color:var(--ink)}
+#studio h2{margin:6px 0 14px;font-size:clamp(24px,2.4vw,38px)}
+#studio .caution{font-size:14px;margin-bottom:26px}
+#studio h3{font-size:21px;margin:0 auto 0 0}
+.lab{display:grid;grid-template-columns:minmax(295px, .78fr) minmax(350px,1.22fr);gap:22px;align-items:start;max-width:1340px;margin:24px auto}
+#mini{max-width:265px;margin:auto}
+#mini svg{pointer-events:none}
+.sample .fields{margin:0}
+#adjust output{float:right;color:#0077c8;font-weight:600}
+#adjust input{padding:0;margin:7px 0 15px;accent-color:#0782dd;cursor:pointer}
+#metrics{display:flex;justify-content:space-around;font-size:14px;gap:10px;margin:25px 0 6px;text-align:center}
+#metrics b{display:block;font-size:25px}
+#graph{text-align:center}
+#graph svg{width:100%;height:auto;display:block;stroke-width:1}
+#graph text{stroke:none;fill:#637f96;font-size:15px}
+#graph button{display:inline-block;font-size:13px;padding:6px 10px}
+#studio .primary{margin-left:auto}
+#studio .muted{font-size:13px}
+#studio .plot{padding:26px;line-height:1.7}
+.reuse #mini{max-width:420px;margin:30px auto}
+.reuse .sample{text-align:center}
+.reuse .plot h3{margin-top:6px}
+@media(max-width:1150px){
+ .atlas-header{flex-wrap:wrap}
+ .atlas-layout{padding:22px}
+ .species-line{gap:8px}
+ #studio{padding:20px}
+ .sample,#studio .plot,#comparison{padding:15px}
+ .lab{gap:12px}
+}
+@media(max-width:1020px) and (min-width:851px),(max-width:750px){
+ .lab{display:flex;flex-direction:column}
+ .sample,.plot{width:100%}
+ #adjust{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ #mini{max-width:190px}
+ #comparison{max-width:620px}
+ .atlas-header .pill,#labels{font-size:13px;padding:7px 10px}
+}
+@media(max-width:850px){#studio{min-height:calc(100dvh - 52px)}}
+@media(max-width:620px){
+ .atlas-layout,#studio{padding:16px}
+ .atlas-tools{margin-top:13px}
+ .atlas-header{gap:10px}
+ #species-list,#resource-list{gap:1px}
+ #species-list button,#resource-list button{font-size:13px;padding:7px 9px}
+ .lookup{width:100%;padding:8px 12px}
+ .workspace{padding-top:8px}
+ .part-info{padding:0 4px}
+ #part-actions{margin:12px 0}
+ #part-actions button,.atlas-header .pill,#labels{font-size:12px;padding:7px 9px}
+ .tools{gap:6px}
+ #refine{bottom:60px;padding:4px 9px;font-size:12px;right:14px}
+ form>textarea{height:72px;margin-bottom:32px}
+ #drawer{padding:24px 18px}
+ #thread{padding-inline:13px!important}
+ #thread article{font-size:14px;padding:14px}
+ #metrics{font-size:12px}
+ #metrics b{font-size:20px}
+ #adjust label,.fields label{font-size:13px}
+ #graph button{font-size:12px}
+ #studio .primary{margin-left:0}
+ .lab{margin-top:14px}
+ .fields{gap:8px}
+ #studio .pill,#studio .primary{font-size:13px;padding:7px 11px}
+}
+@media(max-width:360px){#adjust{display:block}#studio{padding:10px}#species-list button{padding:6px}}
+
+.mechanism{margin:15px 0;color:var(--sub);font-size:14px}
+.mechanism summary{cursor:pointer;color:#096da9}
+@media(min-width:851px){aside{z-index:6}.demo-tag{z-index:7}}
+@media(max-height:660px) and (min-width:851px){.demo-tag{position:absolute;top:6px;left:auto;right:14px;background:#fff;border:1px solid var(--edge)}}
