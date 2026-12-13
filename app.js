@@ -9,7 +9,7 @@ function levelIndex(){return levels.indexOf(selectedLevel)}
 function cards(){
  $('#cards').replaceChildren()
  for(const [img,title] of examples[levelIndex()].slice(group*3,group*3+3)){
- const b=button($('#cards'),'',()=>{input.value=title;input.oninput();input.focus()})
+ const b=button($('#cards'),'',()=>{context.set(null);context.capture(title);input.value=title;input.oninput();input.focus()})
  b.className='card'
  b.innerHTML='<img alt="" src="assets/'+img+'.webp"><span>知识库</span><b>'+title+'<i><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></i></b>'
  }}
@@ -25,7 +25,7 @@ $('#menu').onclick=()=>document.body.classList.add('open')
 document.addEventListener('click',e=>{
  if(!e.target.closest('#cite'))toggle(false)
  if(!e.target.closest('#model, #thinking'))closeThinking()
- if(!e.target.closest('#menu'))document.body.classList.remove('open')
+ if(!e.target.closest('#menu,summary'))document.body.classList.remove('open')
 })
 function toggle(open){
  $('#options').hidden=!open;$('#cite').setAttribute('aria-expanded',String(open))
@@ -116,7 +116,9 @@ function historyList(){
 function switchPage(id){
  closeThinking()
  const exploring=id!=='home'
- const studio=id==='process'||id==='resources'
+ const studio=['process','resources','network','papers','molecules'].includes(id)
+ const parent=$('#'+id)?.closest('details');if(parent)parent.open=true
+ if(id==='home')renderScope()
  $('#studio').hidden=!studio
  if(!studio)$('#studio').replaceChildren()
  $('#atlas').hidden=!exploring||studio
@@ -129,6 +131,7 @@ function switchPage(id){
  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('video').play().catch(()=>{})
 }
 function show(r){
+ if(r?.at(-1)?.scope){const s=r.at(-1).scope;context.set(context.part(s.id),s.chemical,s.method)}
  switchPage('home')
  current=r;dialog.close();$('main').classList.toggle('active',!!r)
  input.value='';input.oninput()
@@ -138,9 +141,9 @@ function show(r){
  }
  historyList();window.scrollTo(0,r?document.body.scrollHeight:0)
 }
-$('#fresh').onclick=()=>show(null)
+$('#fresh').onclick=()=>{context.set(null);show(null)}
 $('#home').onclick=()=>{
- if(!$('.exploring'))return show(null)
+ if(!$('.exploring'))return
  switchPage('home')
  window.scrollTo(0,current?document.body.scrollHeight:0)
 }
@@ -148,7 +151,7 @@ $('form').onsubmit=e=>{
  e.preventDefault()
  if(!input.value.trim())return
  current=current||[]
- current.push({demo:2,q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
+ current.push({demo:3,scope:context.capture(input.value.trim()),q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
  records=[current,...records.filter(r=>r!==current)]
  try{localStorage.oceanDemoChats=JSON.stringify(records)}catch{}
  show(current);input.focus()
@@ -159,3 +162,4 @@ $('#drawer').onclose=()=>{if($('#drawer').open)return;$('#panel').replaceChildre
 $('#dismiss').onclick=()=>$('#drawer').close()
 $('#drawer').onclick=e=>{if(e.target===$('#drawer')&&e.clientX<e.target.getBoundingClientRect().left)e.target.close()}
 $('#references').onclick=()=>listPapers()
+renderScope()

@@ -19,7 +19,7 @@ $('#refine').onclick=()=>{
  const body=panel('完善问题')
  const inferred=Object.values(catalogue).find(s=>hint.includes(s.name))||catalogue[/章鱼/.test(q)?'octopus':/乌贼/.test(q)?'cuttle':/虾/.test(q)?'shrimp':/梭子/.test(q)?'swimming':/蟹/.test(q)?'crab':'squid']
  let p=Object.values(inferred.parts).find(v=>hint.includes(v.label)||v.questions?.includes(q))||Object.values(inferred.parts)[0]
- if(!previous&&selected&&questions(selected,levelIndex()).includes(q))p=selected
+ p=context.infer(hint)||p
  body.insertAdjacentHTML('beforeend',`<label>原问题<textarea id="raw" placeholder="输入想了解的问题"></textarea></label>
  <div class="fields" id="samples"></div>
  <div class="fields">
@@ -43,6 +43,7 @@ $('#refine').onclick=()=>{
  button(body,'填入聊天框',()=>{
   for(const field of body.querySelectorAll('input'))if(!field.reportValidity())return
   if(!$('#raw').value.trim())return $('#raw').focus()
+  context.set(p,context.chemical,$('#method').value==='不限'?'':$('#method').value)
   draft($('#preview').textContent,true)
  }).className='primary'
 }
@@ -52,7 +53,7 @@ function openStudio(id,title,sub){
  studio.innerHTML='<div id="category-studio">'+sub+'</div><h2>'+title+'</h2>'
 }
 const sliders=[['heat','加热温度',30,120,80,'℃'],['minutes','加热时间',0,60,15,'分钟'],['cold','贮藏温度',-30,10,-18,'℃'],['duration','贮藏时间',0,120,30,'天']]
-function processPage(p=catalogue.squid.parts.mantle){
+function processPage(p=context.p||catalogue.squid.parts.mantle){
  openStudio('process','加工过程模拟','品质变化')
  studio.insertAdjacentHTML('beforeend',`<p class="caution">虚构数据，仅演示参数与曲线的联动。不能用于预测实际含量、制定工艺或判断食品安全。</p>
  <div class="lab">
@@ -64,7 +65,7 @@ function processPage(p=catalogue.squid.parts.mantle){
  const field=$('#adjust')
  field.innerHTML=sliders.map(([id,name,min,max,val])=>`<label>${name}<output id="${id}-out"></output><input id="${id}" type="range" min="${min}" max="${max}" value="${val}"></label>`).join('')
  const colors=['#097ce0','#009c95','#ef873a']
- let variable=1
+ let variable=['冷冻','冻藏'].includes(context.method)?3:1
  function draw(){
   const [heat,time,cold,days]=sliders.map(([id,,,,,unit])=>{
    const v=+$('#'+id).value;$('#'+id+'-out').textContent=v+' '+unit;return v
@@ -95,7 +96,7 @@ function processPage(p=catalogue.squid.parts.mantle){
   button(tools,'带条件提问',()=>draft(p.title+'在 '+heat+' ℃ 加热 '+time+' 分钟、'+cold+' ℃ 贮藏 '+days+' 天时，如何研究其'+p.focus+'变化？请区分实测证据和假设。')).className='primary'
  }
  function change(v){
-  p=v
+  p=v;context.choose(p)
   const s=catalogue[p.id.split('-')[0]]
   $('#mini').innerHTML='<svg class="plate" viewBox="0 0 760 620">'+specimenArt.defs+s.draw()+'</svg>'
   $('#mini [data-part="'+p.key+'"]').classList.add('chosen')
@@ -122,6 +123,7 @@ function resourceFor(p){
 function resourcePage(r,source){
  openStudio('resources','副产物开发利用','资源与技术')
  const p=source||entries.find(v=>r.id===v.id)
+ context.choose(p)
  const s=catalogue[p.id.split('-')[0]]
  studio.insertAdjacentHTML('beforeend',`<div id="resource-list"></div>
  <div class="lab reuse"><div class="sample"><h3>${p.species} · ${r.name}</h3>
@@ -137,7 +139,7 @@ function resourcePage(r,source){
  $('#mini [data-part="'+p.key+'"]').classList.add('chosen')
  for(const v of resources)button($('#resource-list'),v.name,()=>resourcePage(v)).setAttribute('aria-pressed',String(v===r))
  $('#source-paper').onclick=()=>evidence(topic(p.title))
- button($('#reuse-actions'),'查看部位',()=>{comparing=false;query.value='';explore(s,p)}).className='pill'
+ button($('#reuse-actions'),'查看部位',()=>{navigatePart(p)}).className='pill'
  button($('#reuse-actions'),'咨询开发方向',()=>draft('以'+p.species+'的'+r.name+'为原料开展'+r.use+'，应比较哪些技术路线和评价指标？')).className='primary'
 }
-$('#resources').onclick=()=>resourcePage(resources[0])
+$('#resources').onclick=()=>context.p&&resourceFor(context.p)?resourcePage(resourceFor(context.p),context.p):resourcePage(resources[0])

@@ -94,6 +94,7 @@ const papers=[
 papers.push({id:9,title:'热加工对大赤鱿甲醛和二甲胺形成的影响',en:'Effects of thermal processing and various chemical substances on formaldehyde and dimethylamine formation in squid Dosidicus gigas',author:'Junli Zhu',year:2012,journal:'Journal of the Science of Food and Agriculture',doi:'10.1002/jsfa.5649',type:'实验研究',quote:'increased heating temperature and extended heating time at pH 6–7',summary:'在 pH 6–7 的大赤鱿上清液中，升高加热温度或延长加热时间时，研究者观察到甲醛和二甲胺水平升高。这项研究无法给出特定冻藏样品的甲醛含量。'})
 function topic(q){
  if(/甲醛/.test(q)&&/鱿|外套膜/.test(q))return 9
+ if(/鱿|外套膜/.test(q)&&/变硬|硬度|口感|加热|质构|持水性|烹调/.test(q))return 10
  if(/配料|法规|标准|添加剂|出口|合规/.test(q))return null
  if(/墨汁|墨囊|黑色素/.test(q))return 8
  if(/梭子|蒸蟹/.test(q))return 2
@@ -129,13 +130,15 @@ try{for(const id of JSON.parse(localStorage.atlasSaved||'[]'))if(papers[id])save
 function listPapers(onlySaved=false){
  const div=panel(onlySaved?'我的收藏':'参考文献')
  button(div,onlySaved?'全部文献':'我的收藏（'+saved.size+'）',()=>listPapers(!onlySaved)).className='pill'
+ button(div,'文献对比'+(basket.length?' · '+basket.length:''),()=>comparisonPage()).id='to-compare'
  if(onlySaved&&!saved.size)div.insertAdjacentHTML('beforeend','<p>在文献详情页选择“收藏文献”后，可在这里查看。</p>')
  for(const p of papers)if(!onlySaved||saved.has(p.id)){
-  const b=button(div,p.title,()=>evidence(p.id,onlySaved));b.className='paper-link'
+  const row=document.createElement('div');row.className='source-row';div.append(row)
+  const b=button(row,p.title,()=>evidence(p.id,onlySaved));basketButton(row,p.id);b.className='paper-link'
   b.insertAdjacentHTML('beforeend','<small>'+p.type+'　'+p.journal+' · '+p.year+'</small>')
  }
 }
-function evidence(id,onlySaved=false){
+function evidence(id,onlySaved=false,sample=context.p){
  const p=papers[id],div=panel('文献溯源')
  div.insertAdjacentHTML('beforeend',`<div class="kicker">${p.type} · ${p.year}</div><h3>${p.title}</h3>
  <div lang="en">${p.en}</div><p>${p.author} 等<br>${p.journal}</p>
@@ -143,6 +146,9 @@ function evidence(id,onlySaved=false){
  <h4>摘要原文节选</h4><blockquote><mark>${p.quote}</mark></blockquote>
  <h4>研究对象与证据范围</h4><p>${p.summary}</p>
  <div class="tools"><button class="pill" id="star"></button><button class="pill" id="copy-ref">复制引用</button></div>`)
+ if(sample){div.insertAdjacentHTML('beforeend','<h4>样品适用性 · '+sample.label+'</h4>');grade(div,id,sample,'',sample===context.p?context.method:'')}
+ basketButton(div,id)
+ const jump=button(div,'文献对比',()=>comparisonPage(sample||context.p,basket.includes(id)?basket:[id,...basket]));jump.id='to-compare'
  const star=$('#star')
  function update(){star.textContent=saved.has(id)?'已收藏 ✓':'收藏文献'}
  update()
@@ -166,6 +172,7 @@ function answer(item){
  label.textContent=[item.model||'前端演示',item.level,item.mode].filter(Boolean).join(' · ')
  node.append(label)
  if(!item.demo){node.append(document.createElement('br'),'已记录问题。当前未连接 AI 服务或知识库。');return node}
+ if(item.demo===3)return reply(node,item)
  const ref=papers.find(p=>item.q.includes(p.title))||papers[topic(item.q)]
  const prompt= item.level==='企业研判'?'请明确产品类别、加工方式和目标市场。原料研究不能替代现行法规及条款核查。':
   item.level==='科研分析'?'建议先核对取样部位、处理条件、检测方法和计量基准，再比较数据。':'可以从原料部位和加工方式入手，看看研究中的样品与你关心的食品是否相同。'

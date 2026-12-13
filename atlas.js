@@ -49,11 +49,13 @@ function search(){
  }
  paint()
 }
-query.oninput=search
+query.oninput=()=>{if(activeLayer)applyLayer(0);search()}
 query.onkeydown=e=>{if(e.key==='Enter')$('#match-list button:not(.clear)')?.click()}
 function selectPart(part){
  clearTimeout(hoverTimer)
  selected=part
+ context.choose(part)
+ layerInfo(part)
  paint()
  $('#part-name').textContent=part.name
  $('#english').textContent=part.english
@@ -61,8 +63,8 @@ function selectPart(part){
  const chemicals=$('#chemicals')
  chemicals.replaceChildren()
  for(const c of part.list){
-  const b=button(chemicals,c,()=>{query.value=c;search();query.scrollIntoView({block:'nearest'})})
-  b.title='查询含'+c+'的部位'
+  const b=button(chemicals,c,()=>{context.set(part,c,context.method);compound(c)})
+  b.title='查看'+c+'详情及分布部位'
  }
  chemicals.append('等')
  const list=$('#suggestions')
@@ -73,6 +75,7 @@ function selectPart(part){
  }
  const actions=$('#part-actions')
  actions.replaceChildren()
+ button(actions,'关系图谱',()=>networkPage(part)).className='pill'
  button(actions,'相关文献',()=>evidence(topic(part.title))).className='pill'
  button(actions,'加工模拟',()=>processPage(part)).className='pill'
  if(resourceFor(part))button(actions,'开发利用',()=>resourcePage(resourceFor(part),part)).className='pill'
@@ -123,7 +126,8 @@ function explore(s,target){
   g.onpointerleave=()=>clearTimeout(hoverTimer)
   g.onclick=activate
  }
- selectPart(target||Object.values(s.parts)[0])
+ selectPart(target||(context.p?.species===s.name?context.p:Object.values(s.parts)[0]))
+ applyLayer(activeLayer)
  search()
  renderComparison()
  window.scrollTo(0,0)
@@ -134,11 +138,11 @@ function pick(p){
  paint()
  renderComparison()
 }
-function saveCSV(rows){
+function saveCSV(rows,filename='部位对比_示例.csv'){
  const csv=rows.map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
- link.download='部位对比_示例.csv';link.click()
+ link.download=filename;link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 function renderComparison(){
@@ -173,7 +177,7 @@ function renderComparison(){
 }
 $('#compare').onclick=()=>{
  clearTimeout(hoverTimer)
- comparing=!comparing;pair=[]
+ comparing=!comparing;pair=[];applyLayer(0)
  query.value='';search();renderComparison()
 }
 labels.onclick=()=>{
@@ -183,7 +187,7 @@ labels.onclick=()=>{
 }
 function syncLevel(){
  $('#atlas-mode').textContent=selectedLevel.value+'  ⌄'
- if(selected)selectPart(selected)
+ if(selected&&!$('#atlas').hidden)selectPart(selected)
 }
 $('#atlas-mode').onclick=()=>{
  const body=panel('思考强度')
@@ -197,5 +201,5 @@ document.addEventListener('levelchange',syncLevel)
 syncLevel()
 for(const cat of Object.keys(lastSpecies))$('#'+cat).onclick=()=>{
  if($('#atlas').hidden){query.value='';pair=[];comparing=false}
- explore(catalogue[lastSpecies[cat]])
+ explore(context.p&&byCategory(owner(context.p).id)===cat&&$('#atlas').hidden?owner(context.p):catalogue[lastSpecies[cat]])
 }
