@@ -3,11 +3,11 @@
 const context=(()=>{
  const part=id=>entries.find(p=>p.id===id)
  let state={}
- try{state=JSON.parse(sessionStorage.wjScope||'{}')||{}}catch{}
+ try{state=JSON.parse(scopeStorage.wjScope||'{}')||{}}catch{}
  function set(p,chemical='',method=''){
   if(!['生鲜','冷冻','冻藏','蒸制','水煮','熟制','干制','加热','烹煮'].includes(method)||!p)method=''
   state={id:p?.id,chemical:p?.list.includes(chemical)||chemical==='甲醛'&&p?.species===catalogue.squid.name?chemical:'',method}
-  try{sessionStorage.wjScope=JSON.stringify(state)}catch{}
+  try{scopeStorage.wjScope=JSON.stringify(state)}catch{}
   document.dispatchEvent(new Event('samplechange'))
  }
  set(part(state.id),state.chemical,state.method)

@@ -126,7 +126,7 @@ function draft(question,follow=false){
  input.scrollIntoView({block:'center'})
 }
 const saved=new Set()
-try{for(const id of JSON.parse(localStorage.atlasSaved||'[]'))if(papers[id])saved.add(id)}catch{}
+try{for(const id of JSON.parse(projectStorage.atlasSaved||'[]'))if(papers[id])saved.add(id)}catch{}
 function listPapers(onlySaved=false){
  const div=panel(onlySaved?'我的收藏':'参考文献')
  button(div,onlySaved?'全部文献':'我的收藏（'+saved.size+'）',()=>listPapers(!onlySaved)).className='pill'
@@ -154,7 +154,7 @@ function evidence(id,onlySaved=false,sample=context.p){
  update()
  star.onclick=()=>{
   saved.has(id)?saved.delete(id):saved.add(id)
-  try{localStorage.atlasSaved=JSON.stringify([...saved])}catch{}
+  try{projectStorage.atlasSaved=JSON.stringify([...saved])}catch{}
   update()
  }
  $('#copy-ref').onclick=async e=>{

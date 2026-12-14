@@ -189,7 +189,7 @@ function qualityPage(seed={}){
  context.choose(p)
  const issues=issueGroups.flatMap(g=>g[1])
  const st={shape:seed.stage==='加热后'?'熟制品':'鲜冻原料',issue:seed.stage==='加热后'?3:9,stage:'解冻后',pack:'袋装',storage:'冻藏',trace:'尚未核对',lot:'未核对',notes:'',...seed}
- let step=seed.complete?2:0
+ let step=seed.complete?2:seed.step??0
  Lab.page('quality','品质问题排查','产业应用')
  studio.insertAdjacentHTML('beforeend',`<div class="tools" id="quality-steps"></div>
  <div class="design-layout quality-grid"><section class="sample"><h3>排查对象</h3><div class="fields" id="samples"></div>
@@ -206,6 +206,7 @@ function qualityPage(seed={}){
   ['lot','同批对照','未核对|同批均有|个别样品|无对照']]
  function draw(){
   const nav=$('#quality-steps'),area=$('#case-page'),issue=issues[st.issue]
+  area.caseData=()=>({...st,sample:p.id,step,complete:step===2})
   nav.replaceChildren()
   ;['选择现象','补充记录','查看清单'].forEach((name,i)=>{
    const b=action(nav,(i+1)+'　'+name,()=>{step=i;draw()})

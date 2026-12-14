@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),input=$('textarea'),dialog=$('dialog')
 let group=0,records=[],current=null
-try{records=JSON.parse(localStorage.oceanDemoChats||'[]')}catch{}
+try{records=JSON.parse(projectStorage.oceanDemoChats||'[]')}catch{}
 function button(parent,label,action){
  const b=document.createElement('button')
  b.textContent=label;b.onclick=action;parent.append(b);return b
@@ -46,7 +46,7 @@ function selectLevel(option){
  model.dataset.level=levels.indexOf(option)+1
  model.setAttribute('aria-label',modelName+'，思考强度，'+option.value)
 }
-try{selectedLevel=levels.find(item=>item.value===localStorage.oceanThinkingLevel)||selectedLevel}catch{}
+try{selectedLevel=levels.find(item=>item.value===projectStorage.oceanThinkingLevel)||selectedLevel}catch{}
 selectLevel(selectedLevel)
 function closeThinking(){
  if(thinking.hidden)return
@@ -74,7 +74,7 @@ model.onkeydown=e=>{
 }
 for(const item of levels)item.onclick=()=>{
  selectLevel(item)
- try{localStorage.oceanThinkingLevel=item.value}catch{}
+ try{projectStorage.oceanThinkingLevel=item.value}catch{}
  closeThinking()
  model.focus({preventScroll:true})
 }
@@ -160,7 +160,7 @@ $('form').onsubmit=e=>{
  current=current||[]
  current.push({demo:3,scope:context.capture(input.value.trim()),q:input.value.trim(),model:modelName,level:selectedLevel.value,mode:$('#cite span').textContent==='引用'?'知识库':$('#cite span').textContent})
  records=[current,...records.filter(r=>r!==current)]
- try{localStorage.oceanDemoChats=JSON.stringify(records)}catch{}
+ try{projectStorage.oceanDemoChats=JSON.stringify(records)}catch{}
  show(current);input.focus()
 }
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('video').pause()

@@ -136,10 +136,10 @@ function developPage(seed={}){
  $('#dev-demo').onclick=()=>{brief.value='面向年轻消费者开发一款柠檬风味即食蟹肉小食，重视携带便利。';infer()}
  $('#generate').onclick=()=>{infer();$('#proposal').scrollIntoView({block:'nearest'})}
  function render(){
-  const model=productFormats[form.selectedIndex],flavor=flavorIdeas[taste.selectedIndex],base=foodBase(p)
-  const title=flavor[0]+base+model[0]
+  const model=productFormats[form.selectedIndex],flavor=flavorIdeas[taste.selectedIndex],byproduct=seed.byproduct&&p.id==='shrimp-head',base=byproduct?'虾头调味基料':foodBase(p)
+  const title=flavor[0]+(byproduct?'虾头':base)+model[0]
   const refs=recommend(p,p.title).slice(0,2)
-  const material=muscle(p)?'以可食肌肉为候选原料，核对规格、批次和分离得率。':'当前图谱部位仅作研究线索，本案以同种可食肌肉为候选原料，不推定该部位可食用。'
+  const material=byproduct?'仅为候选基料。试制前需核实原料用途、批次、提取工艺及质量规格。':muscle(p)?'以可食肌肉为候选原料，核对规格、批次和分离得率。':'当前图谱部位仅作研究线索，本案以同种可食肌肉为候选原料，不推定该部位可食用。'
   const focus=['比较两组感官记录和仪器指标，核对是否一致。','按相同净含量拆分原料、损耗与包材成本。','对比单手开启、携带和食用后的收纳体验。','记录原料总重、可用部分与副产物去向。'][priority.selectedIndex]
   const pack=['独立小份','多份可分装','大包装分装','轻便小份'][audience.selectedIndex]
   const rows=[
@@ -160,10 +160,11 @@ function developPage(seed={}){
   <div class="tools" id="dev-actions"></div>`
   for(const i of refs)action(div.querySelector('details'),papers[i].title+' ↗',()=>evidence(i,false,p),'more')
   const tools=$('#dev-actions')
-  const state={audience:audience.value,form:form.selectedIndex,taste:taste.selectedIndex,market:market.value,brief:brief.value,priority:priority.value,sample:p.id}
+  const state={byproduct,audience:audience.value,form:form.selectedIndex,taste:taste.selectedIndex,market:market.value,brief:brief.value,priority:priority.value,sample:p.id}
   const raw=[...new Set([base,...model[6].split('、'),...flavor[2].split('、')].filter(Boolean))].join('、')
   const text=['产品概念，仅为前端示例。',brief.value,...rows.map(r=>r.join('　')),'候选配料（未核查）　'+raw,'专利检索入口　'+url].filter(Boolean).join('\n')
-  action(tools,'核查候选配方',()=>formulaPage({name:title,sample:p.id,market:market.value,type:model[1],raw}),'primary')
+  state.recipe={name:title,sample:p.id,market:market.value,type:model[1],raw}
+  action(tools,'核查候选配方',()=>formulaPage(state.recipe),'primary')
   attach(tools,()=>({kind:'研发',part:p.id,title,state,text,refs}))
   action(tools,'带入问答',()=>draft('针对'+title+'，'+rows[0][1]+'如何验证'+model[5]+'？'))
  }

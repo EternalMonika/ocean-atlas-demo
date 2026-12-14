@@ -111,6 +111,7 @@ function comparisonPage(p=context.p||catalogue.squid.parts.mantle,ids=basket){
   const actions=$('#comparison-actions');actions.replaceChildren()
   Lab.attach(actions,()=>({kind:'对比',title:p.title+'文献对比',part:p.id,method:context.method,refs:[...basket],
    text:sources.map(s=>s.title+'\n'+axes.map((a,i)=>a+'　'+indexed[s.id].rows[i]).join('，')+'\n'+assess(s.id,p,'',context.method).slice(1).join(' · ')).join('\n\n')+'\n'+$('#verdict').textContent}))
+  if(!caseId)Lab.action(actions,'据此设计实验',()=>designPage({question:p.title+'在不同处理条件下的'+p.focus+'有何差异？',refs:[...basket]}))
   button(actions,'返回部位图谱',()=>navigatePart(p)).className='pill'
   button(actions,'带入问答',()=>draft('针对'+p.title+'，请对比'+sources.map(s=>'《'+s.title+'》').join('与')+'的研究条件，哪些结论能直接使用？')).className='primary'
  }

@@ -5,8 +5,8 @@ const Lab=(()=>{
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8)
  const project=name=>({name,id:uid(),items:[]})
  let db,lastToast
- try{db=JSON.parse(localStorage.getItem(key))}catch{}
- if(!db?.projects?.length)db={projects:[project('我的研究')]}
+ try{db=JSON.parse(projectStorage.getItem(key))}catch{}
+ if(!db?.projects?.length)db={projects:[project(caseId?'案例演示':'我的研究')]}
  const active=()=>db.projects.find(v=>v.id===db.selected)||db.projects[0]
  const sample=()=>context.p||catalogue.squid.parts.mantle
  function notify(msg){
@@ -17,7 +17,7 @@ const Lab=(()=>{
   el.hidden=false;el.textContent=msg;lastToast=setTimeout(()=>el.hidden=true,2600)
  }
  function persist(){
-  try{localStorage.setItem(key,JSON.stringify(db));return true}
+  try{projectStorage.setItem(key,JSON.stringify(db));return true}
   catch{notify('浏览器未能保存，请导出文件并检查存储空间。');return false}
  }
  function action(el,text,cb,cls='pill'){
@@ -34,7 +34,9 @@ const Lab=(()=>{
   return entry
  }
  function attach(el,build,withReport=true){
-  action(el,'加入项目',()=>storeItem(build()),'pill lab-add').title='保存至当前工作台项目'
+  const save=action(el,caseId?'暂存案例':'加入项目',()=>storeItem(build()),'pill lab-add')
+  save.buildRecord=build
+  save.title=caseId?'仅保存在本次案例中':'保存至当前工作台项目'
   if(withReport)action(el,'生成报告',()=>report([build()]),'pill lab-report')
  }
  function sourceLines(ids){
@@ -151,13 +153,13 @@ const Lab=(()=>{
   list($('#report-list'),all,reports)
   if(!all.length)$('#report-list').innerHTML='<div class="lab-empty">当前项目暂无已保存的报告。</div>'
  }
- function report(items,existing){
+ function report(items,existing,caseTitle){
   openStudio('reports','报告编辑','科研助手')
   studio.classList.add('lab-page')
   const refs=existing?.refs||[...new Set(items.flatMap(v=>v.refs||[]))]
   const single=items.length===1?items[0]:null
   const reportType=single&&({协作:'协作简报',预测:'品质预测演示',识别:'文件识读',排查:"品质排查单",配方:"配方核查单",研发:"研发初案",测算:"经济测算",部位:'成分分析',对比:'文献对比',方案:'实验设计方案',开发:'副产物开发调研',模拟:'加工模拟',数据:'数据分析',选题:'选题分析',问答:single.level==='科普解答'?'科普知识卡片':single.level==='企业研判'?'企业品质排查单':'研究问题分析'})[single.kind]
-  const title=existing?.title||(single?single.title.slice(0,80)+' · '+(reportType||single.kind):active().name+' · 研究报告')
+  const title=caseTitle||existing?.title||(single?single.title.slice(0,80)+' · '+(reportType||single.kind):active().name+' · 研究报告')
   const text=existing?.text??(items.map(v=>{
    const ids=(v.refs||[]).map(id=>refs.indexOf(id)+1).filter(Boolean)
    return '【'+v.kind+'】'+v.title+'\n'+v.text+(v.level==='企业研判'?'\n□ 原料批次　□ 工艺与贮藏记录　□ 检测报告　□ 适用标准与版本':'')+(ids.length?'\n相关资料　'+ids.map(id=>'['+id+']').join(' '):'')
@@ -178,7 +180,7 @@ const Lab=(()=>{
   action(bar,'查看我的报告',reports)
   function preview(){$('#report-preview').textContent=snapshot().title+'\n\n'+body.value}
   heading.oninput=body.oninput=preview;preview()
-  if(existing)action(bar,'管理报告',()=>showItem(existing,reports),'more')
+  if(existing&&!caseTitle)action(bar,'管理报告',()=>showItem(existing,reports),'more')
  }
  $('#desk').onclick=()=>desk()
  $('#reports').onclick=reports

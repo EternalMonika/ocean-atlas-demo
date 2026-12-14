@@ -49,6 +49,7 @@ $('#refine').onclick=()=>{
 }
 function openStudio(id,title,sub){
  $('#drawer').close()
+ sub=({'知识探索':'专业知识','产业应用':'企业服务','科研助手':'科研辅助'})[sub]||sub
  switchPage(id);window.scrollTo(0,0)
  studio.innerHTML='<div id="category-studio">'+sub+'</div><h2>'+title+'</h2>'
 }
